@@ -9,6 +9,8 @@
 
     ../../modules/email/salwart.nix
     ../../modules/email/bulwark.nix
+    ../../modules/email/postgress.nix
+
     ../../lazy-scripts/email/default.nix
   ];
 

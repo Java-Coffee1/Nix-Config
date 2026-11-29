@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # Stalwart's own data lives under /homelab/stalwart (see modules/email/salwart.nix) --

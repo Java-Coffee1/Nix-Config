@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   services.postgresql = {
@@ -15,12 +15,8 @@
       timezone = "America/Vancouver";
       log_timezone = "America/Vancouver";
     };
-  };
-
-  config.service.postgresql = {
-    enable = true;
     ensureDatabases = [ "mail-data" ];
-    authentication = pkgs.lib.mkOverride 10 ''
+    authentication = lib.mkOverride 10 ''
       #type database DBuser auth-method
       local all      all    trust
     '';

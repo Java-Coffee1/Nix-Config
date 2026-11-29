@@ -1,5 +1,3 @@
 { ... }:
 
-{
-  imports = [ ./email-backup.nix ];
-}
+{ imports = [ ./email-backup.nix ]; }

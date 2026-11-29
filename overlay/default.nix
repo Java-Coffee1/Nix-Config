@@ -4,7 +4,7 @@
   ########################
   ## System
   ########################
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
   javi.isGui = lib.mkDefault false;
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
   time.timeZone = lib.mkDefault "America/Vancouver";
