@@ -286,6 +286,24 @@
         "url": "ssh://git@github.com/Java-Coffee1/javamurraywebsite.git"
       }
     },
+    "media-tools": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1795979388,
+        "narHash": "sha256-AFWuG5FvhwO0oCO1KDoalnZOvpix0iIvMhB3oJkPjGQ=",
+        "ref": "refs/heads/main",
+        "rev": "69f37501b6e084108025d3ef886f6cc891b39db7",
+        "revCount": 39,
+        "type": "git",
+        "url": "ssh://git@git.uninsane.org/java/media-tools.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@git.uninsane.org/java/media-tools.git"
+      }
+    },
     "mkdocs-catppuccin": {
       "flake": false,
       "locked": {
@@ -350,7 +368,7 @@
     },
     "nixos-hardware": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1795958226,
@@ -445,33 +463,6 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1789546076,
-        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
-        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs_4": {
-      "locked": {
-        "lastModified": 1795745122,
-        "narHash": "sha256-N/7kyclnRCYhFkDm/wd54JuWTAH+oj8iScl8jb9OcU4=",
-        "rev": "2ced669bc364aaadc953d5891c0d3edb6f521a00",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15358.2ced669bc364/nixexprs.tar.zst"
-      },
-      "original": {
-        "id": "nixpkgs",
-        "ref": "nixos-26.05",
-        "type": "indirect"
-      }
-    },
-    "nixpkgs_5": {
-      "locked": {
         "lastModified": 1793726008,
         "narHash": "sha256-jQp1wKvbwWdLBASTXkSi/VYmDJ5AbBi1WvcMt9HWJC8=",
         "owner": "NixOS",
@@ -486,6 +477,33 @@
         "type": "github"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1789546076,
+        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
+        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
+        "lastModified": 1795745122,
+        "narHash": "sha256-N/7kyclnRCYhFkDm/wd54JuWTAH+oj8iScl8jb9OcU4=",
+        "rev": "2ced669bc364aaadc953d5891c0d3edb6f521a00",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15358.2ced669bc364/nixexprs.tar.zst"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "ref": "nixos-26.05",
+        "type": "indirect"
+      }
+    },
     "noctalia": {
       "inputs": {
         "nixpkgs": [
@@ -493,11 +511,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795969583,
-        "narHash": "sha256-TA+nSC4PY09bRW/ssxcLxu9HHPvWzKL0bUdsUfeZUWA=",
+        "lastModified": 1795977728,
+        "narHash": "sha256-WYXrJf+SiXdf8glLSCsQFeavyreCwm/XEH0e/rnX0q0=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "83b42809fb3b1d25c976c163a6efc8efc992816b",
+        "rev": "893de52608b2e913592b4189e0aac52ef7a8fc14",
         "type": "github"
       },
       "original": {
@@ -583,15 +601,15 @@
         "government_crow_website": "government_crow_website",
         "hjem": "hjem",
         "javamurraywebsite": "javamurraywebsite",
+        "media-tools": "media-tools",
         "nixflix": "nixflix",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_5",
         "nixpkgs-stalwart": "nixpkgs-stalwart",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
         "pawprints-arcade": "pawprints-arcade",
         "treefmt-nix": "treefmt-nix_4",
-        "video-dl": "video-dl",
         "wallpapers": "wallpapers"
       }
     },
@@ -731,24 +749,6 @@
         "owner": "pyproject-nix",
         "repo": "uv2nix",
         "type": "github"
-      }
-    },
-    "video-dl": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_5"
-      },
-      "locked": {
-        "lastModified": 1795253698,
-        "narHash": "sha256-sIzVQEgGDR2qFj8oHzY2v0r+UmWUGuGWVhUf+ndNxhM=",
-        "ref": "refs/heads/main",
-        "rev": "3ec351a977aaa1900356feb354f87c804227a18d",
-        "revCount": 29,
-        "type": "git",
-        "url": "ssh://git@git.uninsane.org/java/video-dl.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "ssh://git@git.uninsane.org/java/video-dl.git"
       }
     },
     "vpn-confinement": {

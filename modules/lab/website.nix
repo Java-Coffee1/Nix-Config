@@ -3,7 +3,7 @@
 {
   imports = [
     "${inputs.pawprints-arcade}"
-    inputs.video-dl.nixosModules.default
+    inputs.media-tools.nixosModules.default
   ];
   services.pawprints-arcade.dataDir = "/homelab/hundred-hues";
   services.pawprints-arcade.admins = [ "javi" ];
@@ -15,12 +15,20 @@
   };
 
   age.secrets.yt-dl-password.file = ../../secrets/homelab-nixos-btw/yt-dl-password.age;
-  services.video-dl = {
+  services.media-tools = {
     enable = true;
     port = 8099;
+    dataDir = "/homelab/media-tools";
     maxFileSizeMB = 15360;
-    storageBudgetMB = 5120;
+    storageBudgetMB = 61440;
     passwordFile = config.age.secrets.yt-dl-password.path;
+    publicUrl = "https://tools.jv.ax";
+    cookieDomain = "tools.jv.ax";
+    stems = {
+      enable = true;
+      url = "https://stems.tools.jv.ax";
+      dataDir = "/homelab/media-tools-stems";
+    };
   };
 
   systemd.tmpfiles.rules = [
@@ -96,12 +104,35 @@
       permanent = true;
     };
     http.services.hundred-hues.loadBalancer.servers = [ { url = "http://127.0.0.1:8090"; } ];
-    http.routers.video-dl = {
-      rule = "Host(`dl.jv.ax`)";
+
+    http.routers.media-tools = {
+      rule = "Host(`tools.jv.ax`)";
       entryPoints = [ "https-web" ];
-      service = "video-dl";
+      service = "media-tools";
       tls.certResolver = "letsencrypt";
     };
-    http.services.video-dl.loadBalancer.servers = [ { url = "http://127.0.0.1:8099"; } ];
+    http.routers.media-tools-old = {
+      rule = "Host(`dl.jv.ax`)";
+      entryPoints = [ "https-web" ];
+      middlewares = [ "dl-to-tools" ];
+      service = "media-tools";
+      tls.certResolver = "letsencrypt";
+    };
+    http.middlewares.dl-to-tools.redirectRegex = {
+      regex = "^https://[^/]+/.*";
+      replacement = "https://tools.jv.ax/downloader";
+      permanent = true;
+    };
+    http.services.media-tools.loadBalancer.servers = [ { url = "http://127.0.0.1:8099"; } ];
+
+    http.routers.media-tools-stems = {
+      rule = "Host(`stems.tools.jv.ax`)";
+      entryPoints = [ "https-web" ];
+      middlewares = [ "media-tools-auth" ];
+      service = "media-tools-stems";
+      tls.certResolver = "letsencrypt";
+    };
+    http.middlewares.media-tools-auth.forwardAuth.address = "http://127.0.0.1:8099/auth/check";
+    http.services.media-tools-stems.loadBalancer.servers = [ { url = "http://127.0.0.1:8100"; } ];
   };
 }

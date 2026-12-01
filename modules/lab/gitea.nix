@@ -86,7 +86,7 @@ in
 
     settings = {
       server = {
-        DOMAIN = "git.jv.ax";
+        # DOMAIN = "git.jv.ax";
         ROOT_URL = "https://git.jv.ax/";
         HTTP_ADDR = "127.0.0.1";
         HTTP_PORT = 3001;
@@ -181,7 +181,7 @@ in
 
   services.traefik.dynamicConfigOptions.http = {
     routers.gitea = {
-      rule = "Host(`${config.services.gitea.settings.server.DOMAIN}`) && !HeaderRegexp(`User-Agent`, `(?i)(${lib.concatStringsSep "|" blockedBotUserAgents})`)";
+      rule = "Host(`git.jv.ax`) && !HeaderRegexp(`User-Agent`, `(?i)(${lib.concatStringsSep "|" blockedBotUserAgents})`)";
       entryPoints = [ "https-web" ];
       service = "gitea";
       tls.certResolver = "letsencrypt";

@@ -40,8 +40,8 @@
       url = "git+ssh://git@git.uninsane.org/java/pawprints-arcade.git";
       flake = false;
     };
-    video-dl = {
-      url = "git+ssh://git@git.uninsane.org/java/video-dl.git";
+    media-tools = {
+      url = "git+ssh://git@git.uninsane.org/java/media-tools.git";
     };
     authentiknix = {
       url = "github:nix-community/authentik-nix";

@@ -55,8 +55,9 @@
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-
+  boot.loader.timeout = 5;
   boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
+  boot.kernelParams = [ "quiet" ];
 
   ############################################
   ## Framework 16 Hardware

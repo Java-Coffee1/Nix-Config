@@ -26,6 +26,7 @@ in
       "${dataEtc}:/etc/stalwart"
       "${dataDir}:/var/lib/stalwart"
       "${dataLog}:/var/log/stalwart"
+      "/run/postgresql:/run/postgresql/"
     ];
   };
 
