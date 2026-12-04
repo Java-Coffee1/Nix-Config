@@ -110,7 +110,7 @@ in
     })
     (mkApp "bulwark" {
       host = "jmail.jv.ax";
-      url = "http://23.130.212.203:3000";
+      url = "http://127.0.0.1:8092";
     })
     {
       http.routers.jmail-m-redirect = {
