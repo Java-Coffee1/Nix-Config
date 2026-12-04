@@ -18,7 +18,7 @@ in
       timezone = "America/Vancouver";
       log_timezone = "America/Vancouver";
     };
-    ensureDatabases = [ "mail-data" ];
+    ensureDatabases = [ "mail-data"];
     ensureUsers = [
       { name = "stalwart"; }
     ];
@@ -33,6 +33,6 @@ in
   systemd.tmpfiles.settings."00-stalwart-data"."${hostDataDir}".d = {
     user = "postgres";
     group = "postgres";
-    mode = "770";
+    mode = "750";
   };
 }

@@ -62,18 +62,6 @@
       ];
       tls.certResolver = "letsencrypt";
     };
-    routers.navidrome-m = {
-      rule = "Host(`m.jv.ax`)";
-      entryPoints = [ "https-web" ];
-      service = "navidrome";
-      middlewares = [ "navidrome-redirect" ];
-      tls.certResolver = "letsencrypt";
-    };
-    middlewares.navidrome-redirect.redirectRegex = {
-      regex = "^https://[^/]+/(.*)";
-      replacement = "https://music.jv.ax/\${1}";
-      permanent = true;
-    };
     services.navidrome.loadBalancer.servers = [ { url = "http://127.0.0.1:4533"; } ];
   };
 }

@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   environment.systemPackages = [
     pkgs.discord
+    pkgs.vesktop
     # (pkgs.discord.override {
     #   withOpenASAR = false;
     #   withVencord = false;

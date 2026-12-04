@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   dataEtc = "/homelab/stalwart/etc";
   dataDir = "/homelab/stalwart/data";
@@ -11,6 +11,7 @@ in
   virtualisation.oci-containers.containers.stalwart = {
     image = "stalwartlabs/stalwart:v1.2.0";
     pull = "always";
+    hostname = "mail.jv.ax";
     extraOptions = [ "--init" ];
     environmentFiles = [ config.age.secrets.stalwart-env.path ];
     ports = [

@@ -1,3 +1,9 @@
 { ... }:
 
-{ imports = [ ./email-backup.nix ]; }
+{
+  imports = [
+    ./email-backup.nix
+    ./email-restore.nix
+  ];
+}
+

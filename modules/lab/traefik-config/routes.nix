@@ -112,6 +112,20 @@ in
       host = "jmail.jv.ax";
       url = "http://23.130.212.203:3000";
     })
+    {
+      http.routers.jmail-m-redirect = {
+        rule = "Host(`m.jv.ax`)";
+        entryPoints = [ "https-web" ];
+        service = "bulwark";
+        middlewares = [ "jmail-m-redirect" ];
+        tls.certResolver = "letsencrypt";
+      };
+      http.middlewares.jmail-m-redirect.redirectRegex = {
+        regex = "^https://[^/]+/(.*)";
+        replacement = "https://jmail.jv.ax/\${1}";
+        permanent = true;
+      };
+    }
     # (mkApp "Immich" {
     #   host = "photos.javamurray.com";
     #   url = "http://10.10.1.150:2283";

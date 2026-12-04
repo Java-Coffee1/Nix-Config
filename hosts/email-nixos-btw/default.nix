@@ -11,7 +11,7 @@
     ../../modules/email/bulwark.nix
     ../../modules/email/postgress.nix
 
-    # ../../lazy-scripts/email/default.nix
+    ../../lazy-scripts/email/default.nix
   ];
 
   boot.loader = {
@@ -50,5 +50,5 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGQ+MKzP6XyJfJ/UX/lLkgxuVdF/lBZw2Pynhyn8pBnP ipadsshkey"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxWxbeAk3VSguxZl9MzZ93ztk3SgwlRKs94TzE6Cjzm iPhonekey"
   ];
-
+  networking.firewall.trustedInterfaces = [ "docker0" ];
 }
