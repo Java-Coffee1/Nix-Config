@@ -17,10 +17,11 @@
         user = "authentik";
       };
       email = {
-        host = "127.0.0.1";
-        port = 2525;
+        host = "mail.jv.ax";
+        port = 465;
+        username = "noreply@javamurray.com";
         use_tls = false;
-        use_ssl = false;
+        use_ssl = true;
         from = "noreply@javamurray.com";
       };
       disable_startup_analytics = true;

@@ -164,5 +164,9 @@ in
     javi
     hostkey-email
   ];
+  "email-nixos-btw/stalwart-backup-discord-webhook.age".publicKeys = [
+    javi
+    hostkey-email
+  ];
 
 }

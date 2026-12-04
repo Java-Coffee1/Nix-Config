@@ -7,6 +7,8 @@
 }:
 
 let
+  healthcheckUrl = "https://hc-ping.com/114249d1-f885-4438-9ab2-1210beef5727";
+
   stalwart-backup = pkgs.writeShellApplication {
     name = "stalwart-backup";
     runtimeInputs = [
@@ -15,10 +17,14 @@ let
       pkgs.gzip
       pkgs.coreutils
       pkgs.findutils
-      pkgs.postgresql_18 # matches services.postgresql.package in modules/email/postgress.nix
+      pkgs.curl
+      pkgs.postgresql_18
     ];
     text = ''
       export SSH_KEY="${config.age.secrets.stalwart-backup-ssh-key.path}"
+      export HEALTHCHECK_URL="${healthcheckUrl}"
+      DISCORD_WEBHOOK_URL="$(cat "${config.age.secrets.stalwart-backup-discord-webhook.path}")"
+      export DISCORD_WEBHOOK_URL
       ${builtins.readFile ./bash-scripts/email-backup.sh}
     '';
   };
@@ -26,6 +32,12 @@ in
 {
   age.secrets.stalwart-backup-ssh-key = {
     file = ../../secrets/email-nixos-btw/stalwart-backup-ssh-key.age;
+    owner = "root";
+    mode = "400";
+  };
+
+  age.secrets.stalwart-backup-discord-webhook = {
+    file = ../../secrets/email-nixos-btw/stalwart-backup-discord-webhook.age;
     owner = "root";
     mode = "400";
   };
@@ -46,7 +58,7 @@ in
   systemd.timers.stalwart-backup = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
-      OnCalendar = "daily";
+      OnCalendar = "*-*-* 00/6:00:00";
       Persistent = true; # catches up if the machine was off at the scheduled time
     };
   };

@@ -67,7 +67,6 @@ for d in "${SUB_DIRS[@]}" postgres-all.sql; do
 done
 
 log "Stopping bulwark, stalwart, postgresql"
-systemctl stop docker-bulwark.service
 systemctl stop docker-stalwart.service
 systemctl stop postgresql.service
 
@@ -91,6 +90,5 @@ psql --host="$PG_HOST" --username="$PG_USER" --dbname=postgres --file="$extract_
 
 log "Starting stalwart, bulwark"
 systemctl start docker-stalwart.service
-systemctl start docker-bulwark.service
 
 log "Restore complete: $chosen"
