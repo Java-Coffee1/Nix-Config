@@ -1,21 +1,9 @@
 { ... }:
-
-# ZFS raid0 (stripe) boot for the NAS, split into the classic bpool/rpool
-# layout so grub can read a feature-limited "bpool" directly while "rpool"
-# holds everything else with the full zfs feature set.
-#
-# raid0 = capacity/perf, NOT redundancy: if either disk dies, both pools
-# (and the whole OS) are gone. That's the deliberate tradeoff here -- this
-# box's bulk storage/redundancy lives elsewhere, this is just the OS disk.
-#
-# Before deploying: replace DISK_1_ID / DISK_2_ID below with the real
-# `/dev/disk/by-id/...` paths (check with `ls -l /dev/disk/by-id/` on the
-# target machine). disko will wipe whatever these point at.
 let
-  disk1 = "/dev/disk/by-id/DISK_1_ID";
-  disk2 = "/dev/disk/by-id/DISK_2_ID";
-
-  mkDisk = device: {
+  rootUsb1 = "/dev/sda";
+  rootUsb2 = "/dev/sdb";
+  
+  mkRootDisk = device: {
     type = "disk";
     inherit device;
     content = {
@@ -60,15 +48,48 @@ in
 {
   disko.devices = {
     disk = {
-      disk1 = mkDisk disk1;
-      disk2 = mkDisk disk2;
-    };
+      root-usb1 = mkRootDisk rootUsb1;
+      root-usb2 = mkRootDisk rootUsb2;
+
+      data1 = {
+        type = "disk";
+        device = "/dev/disk/by-id/NAS_DATA1_ID";
+        content = {
+          type = "gpt";
+          partitions = {
+            zfs = {
+              size = "100%";
+              content = {
+                type = "zfs";
+                pool = "data";
+              };
+            };
+          };
+        };
+      };
+      data2 = {
+        type = "disk";
+        device = "/dev/disk/by-id/NAS_DATA2_ID";
+        content = {
+          type = "gpt";
+          partitions = {
+            zfs = {
+              size = "100%";
+              content = {
+                type = "zfs";
+                pool = "data";
+              };
+            };
+          };
+        };
+      };
+    }; # end of disk
 
     zpool = {
-      # grub-compatible boot pool, striped raid0 across both disks
+      # grub-compatible boot pool, mirrored across both root-usb disks
       bpool = {
         type = "zpool";
-        mode = ""; # "" = stripe/raid0; "mirror" would be raid1
+        mode = "mirror";
         options.ashift = "12";
         # restricts pool features to what grub2 can actually read
         options.compatibility = "grub2";
@@ -87,10 +108,10 @@ in
         };
       };
 
-      # everything else, also striped raid0 across both disks
+      # everything else, also mirrored across both root-usb disks
       rpool = {
         type = "zpool";
-        mode = "";
+        mode = "mirror";
         options.ashift = "12";
         rootFsOptions = {
           acltype = "posixacl";
@@ -118,23 +139,27 @@ in
           };
         };
       };
+      data = {
+        type = "zpool";
+        mode = "mirror";
+        rootFsOptions = {
+          compression = "zstd";
+          "com.sun:auto-snapshot" = "true";
+        };
+        postCreateHook = "zfs list -t snapshot -H -o name | grep -E '^data@blank$' || zfs snapshot data@blank";
+      };
     };
   };
-
-  # grub must be installed on both disks individually -- raid0 striping
-  # doesn't give grub a single "boot disk", and the firmware might boot
-  # off either one. Both mirroredBoots entries point at the same /boot
-  # (the striped bpool above) but each gets its own disk's ESP.
   boot.loader.grub.mirroredBoots = [
     {
-      devices = [ disk1 ];
+      devices = [ rootUsb1 ];
       path = "/boot";
-      efiSysMountPoint = "/boot/efis/${baseNameOf disk1}";
+      efiSysMountPoint = "/boot/efis/${baseNameOf rootUsb1}";
     }
     {
-      devices = [ disk2 ];
+      devices = [ rootUsb2 ];
       path = "/boot";
-      efiSysMountPoint = "/boot/efis/${baseNameOf disk2}";
+      efiSysMountPoint = "/boot/efis/${baseNameOf rootUsb2}";
     }
   ];
 }

@@ -2,14 +2,15 @@
 
 {
   imports = [
-    ../../overlay
-    # no hardware-configuration.nix yet -- this host hasn't been installed.
-    # disko generates the fileSystems/swapDevices entries itself from
-    # ./disko.nix, so one may not even be needed; if nixos-generate-config
-    # produces one after install, add it back here (without its fileSystems).
+    ../common.nix
+    ../hardware-configuration.nix
     ../../modules/default.nix
     ../../modules/apps/git.nix
-    ./disko.nix
+    
+    ###########################
+    ## Storage
+    ###########################
+    ./modules/disko-config.nix
   ];
 
   ###########################
@@ -50,7 +51,7 @@
   ];
 
   ###########################################
-  ## Raid Setup (zfs raid0 boot+root, see ./disko.nix)
+  ## Raid Setup (zfs mirror boot+root, zfs mirror data; see ./modules/disko-config.nix)
   ###########################################
 
   # required for zfs pools to auto-import at boot; must be 8 hex chars
