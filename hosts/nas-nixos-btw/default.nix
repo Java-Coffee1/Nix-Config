@@ -23,7 +23,7 @@
       useDHCP = false;
       ipv4.addresses = [
         {
-          address = "10.10.1.180";
+          address = "10.10.1.102";
           prefixLength = 24;
         }
       ];
