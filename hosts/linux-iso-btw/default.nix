@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ../../overlay
+    ../common.nix
     ./hardware-configuration.nix
     ../../modules/default.nix
     ../../modules/apps/git.nix

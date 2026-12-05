@@ -1,6 +1,6 @@
 { lib, ... }: {
   imports = [
-    ../../overlay
+    ../common.nix
     ../../modules/default.nix
     ./hardware-configuration.nix
     ../../modules/apps/git.nix

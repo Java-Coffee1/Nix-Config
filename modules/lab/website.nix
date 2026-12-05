@@ -29,6 +29,7 @@
       url = "https://stems.tools.jv.ax";
       dataDir = "/homelab/media-tools-stems";
     };
+    backgroundRemoval.enable = true;
   };
 
   systemd.tmpfiles.rules = [
