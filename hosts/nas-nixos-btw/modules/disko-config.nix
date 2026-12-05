@@ -9,15 +9,10 @@ let
     content = {
       type = "gpt";
       partitions = {
-        biosboot = {
-          type = "EF02"; # bios-boot partition, for grub's hybrid BIOS boot
-          size = "1M";
-          priority = 1;
-        };
         ESP = {
           type = "EF00";
           size = "500M";
-          priority = 2;
+          priority = 1;
           content = {
             type = "filesystem";
             format = "vfat";
@@ -27,7 +22,7 @@ let
         };
         bpool = {
           size = "2G";
-          priority = 3;
+          priority = 2;
           content = {
             type = "zfs";
             pool = "bpool";
@@ -35,7 +30,7 @@ let
         };
         rpool = {
           size = "100%";
-          priority = 4;
+          priority = 3;
           content = {
             type = "zfs";
             pool = "rpool";
