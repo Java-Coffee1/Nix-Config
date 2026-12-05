@@ -1,7 +1,7 @@
 { ... }:
 let
-  rootUsb1 = "/dev/scsi-0QEMU_QEMU_HARDDISK_drive-scsi1";
-  rootUsb2 = "/dev/scsi-0QEMU_QEMU_HARDDISK_drive-scsi0";
+  rootUsb1 = "/dev/sda";
+  rootUsb2 = "/dev/sdb";
   
   mkRootDisk = device: {
     type = "disk";
@@ -50,39 +50,6 @@ in
     disk = {
       root-usb1 = mkRootDisk rootUsb1;
       root-usb2 = mkRootDisk rootUsb2;
-
-      data1 = {
-        type = "disk";
-        device = "/dev/disk/by-id/NAS_DATA1_ID";
-        content = {
-          type = "gpt";
-          partitions = {
-            zfs = {
-              size = "100%";
-              content = {
-                type = "zfs";
-                pool = "data";
-              };
-            };
-          };
-        };
-      };
-      data2 = {
-        type = "disk";
-        device = "/dev/disk/by-id/NAS_DATA2_ID";
-        content = {
-          type = "gpt";
-          partitions = {
-            zfs = {
-              size = "100%";
-              content = {
-                type = "zfs";
-                pool = "data";
-              };
-            };
-          };
-        };
-      };
     }; # end of disk
 
     zpool = {
@@ -138,15 +105,6 @@ in
             };
           };
         };
-      };
-      data = {
-        type = "zpool";
-        mode = "mirror";
-        rootFsOptions = {
-          compression = "zstd";
-          "com.sun:auto-snapshot" = "true";
-        };
-        postCreateHook = "zfs list -t snapshot -H -o name | grep -E '^data@blank$' || zfs snapshot data@blank";
       };
     };
   };

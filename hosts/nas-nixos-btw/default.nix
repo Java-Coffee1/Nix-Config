@@ -51,7 +51,7 @@
   ];
 
   ###########################################
-  ## Raid Setup (zfs mirror boot+root, zfs mirror data; see ./modules/disko-config.nix)
+  ## Raid Setup (zfs mirror boot+root via disko; data pool imported manually, see ./modules/disko-config.nix)
   ###########################################
 
   # required for zfs pools to auto-import at boot; must be 8 hex chars
