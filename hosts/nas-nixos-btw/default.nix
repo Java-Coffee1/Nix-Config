@@ -74,11 +74,12 @@
     trim.enable = true;
   };
 
-# sudo nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- \
-#   --mode destroy,format,mount --flake /root/Nix-Config#nas-nixos-btw  
+}
+
+# nix-shell -p git --run "git clone https://github.com/Java-Coffee1/Nix-Config.git /root/Nix-Config"
+
+# sudo nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- --mode destroy,format,mount --flake /root/Nix-Config#nas-nixos-btw  
 
 # nixos-generate-config --root /mnt --show-hardware-config > /root/Nix-Config/hosts/nas-nixos-btw/hardware-configuration.nix
-# nix-shell -p git --run "git -C /root/Nix-Config add -A"
 # nixos-install --no-root-passwd --flake /root/Nix-Config#nas-nixos-btw
 # nixos-enter --root /mnt -c "passwd javi"
-# }
