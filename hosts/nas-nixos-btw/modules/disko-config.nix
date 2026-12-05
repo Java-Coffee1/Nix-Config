@@ -1,7 +1,7 @@
 { ... }:
 let
-  rootUsb1 = "/dev/sda";
-  rootUsb2 = "/dev/sdb";
+  rootUsb1 = "/dev/scsi-0QEMU_QEMU_HARDDISK_drive-scsi1";
+  rootUsb2 = "/dev/scsi-0QEMU_QEMU_HARDDISK_drive-scsi0";
   
   mkRootDisk = device: {
     type = "disk";
