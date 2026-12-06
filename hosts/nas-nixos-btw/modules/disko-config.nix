@@ -9,6 +9,11 @@ let
     content = {
       type = "gpt";
       partitions = {
+        bios_boot = {
+          type = "EF02";
+          size = "1M";
+          priority = 0;
+        };
         ESP = {
           type = "EF00";
           size = "500M";
