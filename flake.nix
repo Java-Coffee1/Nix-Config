@@ -168,7 +168,7 @@
           name = "nas-nixos-btw";
           modules = [
             inputs.hjem.nixosModules.default
-            ./home/javi/home.nix
+            ./home/nas-admin/home.nix
             disko.nixosModules.disko
           ];
         };

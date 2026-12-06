@@ -6,6 +6,12 @@
       type = lib.types.bool;
       # intentionally no default; must be set
     };
+
+    inheritShell = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Pull in javi's zsh aliases/functions and vim/nvim dotfiles for this user.";
+    };
   };
 
   options.homelab.path = {

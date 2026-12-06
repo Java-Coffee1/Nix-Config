@@ -2,7 +2,7 @@
 let
   rootUsb1 = "/dev/sda";
   rootUsb2 = "/dev/sdb";
-  
+
   mkRootDisk = device: {
     type = "disk";
     inherit device;

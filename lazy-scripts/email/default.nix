@@ -7,4 +7,3 @@
     ./stalwart-healthcheck.nix
   ];
 }
-

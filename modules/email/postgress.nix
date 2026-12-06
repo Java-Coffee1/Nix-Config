@@ -2,7 +2,7 @@
 
 let
   hostDataDir = "/homelab/stalwart-postgres";
-in 
+in
 {
   services.postgresql = {
     enable = true;
@@ -18,10 +18,8 @@ in
       timezone = "America/Vancouver";
       log_timezone = "America/Vancouver";
     };
-    ensureDatabases = [ "mail-data"];
-    ensureUsers = [
-      { name = "stalwart"; }
-    ];
+    ensureDatabases = [ "mail-data" ];
+    ensureUsers = [ { name = "stalwart"; } ];
     authentication = lib.mkOverride 10 ''
       #type database DBuser auth-method
       local all      all    trust
