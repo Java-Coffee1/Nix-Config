@@ -1,6 +1,6 @@
 { ... }:
 let
-  rootUsb1 = "/dev/disk/by-id/usb-Kingston_DataTravcler_3.0_E0D55EA573FZ16B0794E0AE3-0:0";
+  rootUsb1 = "/dev/disk/by-id/usb-Kingston_DataTraveler_3.0_E0D55EA573FZ16B0794E0AE3-0:0";
   rootUsb2 = "/dev/disk/by-id/usb-_USB_DISK_3.0_070189C0B51EB569-0:0";
 
   mkRootDisk = device: {
