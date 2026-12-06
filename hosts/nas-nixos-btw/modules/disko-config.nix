@@ -1,71 +1,64 @@
-{ lib, ... }:
+{ ... }:
 let
-  rootUsb1 = "/dev/disk/by-id/usb-Kingston_DataTraveler_3.0_E0D55EA573F216B0794E0AE3-0:0";
-  rootUsb2 = "/dev/disk/by-id/usb-_USB_DISK_3.0_070189C0B51EB569-0:0";
+  # the two USB sticks the system boots from
+  kingstonUsb = "/dev/disk/by-id/usb-Kingston_DataTraveler_3.0_E0D55EA573F216B0794E0AE3-0:0";
+  genericUsb = "/dev/disk/by-id/usb-_USB_DISK_3.0_070189C0B51EB569-0:0";
 
-  # rpool only lives on one disk (not mirrored) since root is just declarative
-  # NixOS config; only bpool/ESP need to be mirrored to keep booting if a disk dies.
-  mkRootDisk =
-    { device, includeRpool }:
-    {
-      type = "disk";
-      inherit device;
-      content = {
-        type = "gpt";
-        partitions = {
-          bios_boot = {
-            type = "EF02";
-            size = "1M";
-            priority = 0;
+  mkMirroredBootUsb = device: {
+    type = "disk";
+    inherit device;
+    content = {
+      type = "gpt";
+      partitions = {
+        # space for grub on legacy BIOS boot
+        bios_boot = {
+          type = "EF02";
+          size = "1M";
+          priority = 0;
+        };
+        # EFI partition, one per stick, grub gets installed to each
+        ESP = {
+          type = "EF00";
+          size = "500M";
+          priority = 1;
+          content = {
+            type = "filesystem";
+            format = "vfat";
+            mountpoint = "/boot/efis/${baseNameOf device}";
+            mountOptions = [ "umask=0077" ];
           };
-          ESP = {
-            type = "EF00";
-            size = "500M";
-            priority = 1;
-            content = {
-              type = "filesystem";
-              format = "vfat";
-              mountpoint = "/boot/efis/${baseNameOf device}";
-              mountOptions = [ "umask=0077" ];
-            };
+        };
+        # half of the mirrored /boot pool
+        boot = {
+          size = "2G";
+          priority = 2;
+          content = {
+            type = "zfs";
+            pool = "bpool";
           };
-          bpool = {
-            size = "2G";
-            priority = 2;
-            content = {
-              type = "zfs";
-              pool = "bpool";
-            };
-          };
-        }
-        // lib.optionalAttrs includeRpool {
-          rpool = {
-            size = "100%";
-            priority = 3;
-            content = {
-              type = "zfs";
-              pool = "rpool";
-            };
+        };
+        # half of the mirrored / pool
+        root = {
+          size = "100%";
+          priority = 3;
+          content = {
+            type = "zfs";
+            pool = "rpool";
           };
         };
       };
     };
+  };
 in
 {
   disko.devices = {
     disk = {
-      root-usb1 = mkRootDisk {
-        device = rootUsb1;
-        includeRpool = true;
-      };
-      root-usb2 = mkRootDisk {
-        device = rootUsb2;
-        includeRpool = false;
-      };
+      boot-usb-kingston = mkMirroredBootUsb kingstonUsb;
+      boot-usb-generic = mkMirroredBootUsb genericUsb;
     }; # end of disk
 
     zpool = {
-      # grub-compatible boot pool, mirrored across both root-usb disks
+      # bpool = /boot, mirrored across both boot USBs
       bpool = {
         type = "zpool";
         mode = "mirror";
@@ -87,10 +80,10 @@ in
         };
       };
 
-      # everything else; single-disk (not mirrored) since root is just
-      # declarative config and can be rebuilt from the flake if lost
+      # rpool = / and /nix, mirrored across both boot USBs
       rpool = {
         type = "zpool";
+        mode = "mirror";
         options.ashift = "12";
         rootFsOptions = {
           acltype = "posixacl";
@@ -120,16 +113,18 @@ in
       };
     };
   };
+
+  # install grub to both sticks so either one can boot on its own
   boot.loader.grub.mirroredBoots = [
     {
-      devices = [ rootUsb1 ];
+      devices = [ kingstonUsb ];
       path = "/boot";
-      efiSysMountPoint = "/boot/efis/${baseNameOf rootUsb1}";
+      efiSysMountPoint = "/boot/efis/${baseNameOf kingstonUsb}";
     }
     {
-      devices = [ rootUsb2 ];
+      devices = [ genericUsb ];
       path = "/boot";
-      efiSysMountPoint = "/boot/efis/${baseNameOf rootUsb2}";
+      efiSysMountPoint = "/boot/efis/${baseNameOf genericUsb}";
     }
   ];
 }
