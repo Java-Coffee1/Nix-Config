@@ -7,8 +7,9 @@
 }:
 
 {
-  imports = [ ../options.nix
-  ../common.nix
+  imports = [
+    ../options.nix
+    ../common.nix
   ];
 
   ## javi's own machines get the full personal setup; see javi.inheritShell

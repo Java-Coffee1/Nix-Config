@@ -1,5 +1,4 @@
-{ config, lib, ... }:
-{
+{ config, lib, ... }: {
   imports = [
     ../options.nix
     ../common.nix

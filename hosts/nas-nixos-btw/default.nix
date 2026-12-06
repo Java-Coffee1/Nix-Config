@@ -19,16 +19,24 @@
 
   networking = {
     useDHCP = false;
-    interfaces.ens18 = {
+    interfaces.eno1 = {
       useDHCP = false;
       ipv4.addresses = [
         {
-          address = "10.10.1.102";
+          address = "10.25.25.101";
           prefixLength = 24;
         }
       ];
     };
-    defaultGateway = "10.10.1.1";
+    interfaces.eno2 = {
+      useDHCP = false;
+      ipv4.addresses = [
+        {
+          address = "10.30.30.101";
+          prefixLength = 24;
+        }
+      ];
+    };
 
     nameservers = [
       "10.1.2.10"
@@ -40,7 +48,12 @@
   ############################################
   ## Users & Security
   ############################################
-  users.users.nas-admin.extraGroups = [ "networkmanager" ];
+  users.users.nas-admin = {
+    isNormalUser = true;
+    group = "nas-admin";
+    extraGroups = [ "networkmanager" ];
+  };
+  users.groups.nas-admin = { };
 
   users.users.nas-admin.openssh.authorizedKeys.keys = [
     "AAAAB3NzaC1yc2EAAAADAQABAAABgQCNZZVhA1VenxOFIIu9FffKhP9VhliKVxS/P0Z6OjU4X3gb6qHXia0SIwBW2bge0uJXynvgZvjEYpziG2wbpBjqimUCQB5DCzL5eQlTyLrhMIhnUz9yblG2b10pS6TgJSgUkIDytHAVtUxjYj/KJMcBZSu/EtmPGuhbFjCK7wagtLutu/P6uGuq7kqreOIy3fK6q4SEej5//xqxjuPBpULKkTtJyOYs/VsNjN2xNp4mt69+Q0RE2P+9jNJjtPtrZtMa5jtGNH7hAiNeeeb8gA3HvTrpuX/LENrG2/FPCGv7gamLW5Bxjb1mZncLKukzuceIma69KndSM+GZMJC4Z0QSQ6yPq6NCLA0RCf0fQM/Xi8BS8Z79SGSrQdDLUXMDAFkSEHiOvIsfQ2LucoXo6EEb9p56KUhxgXIRS6aFpo6oXFub2GleyqTPL04Q8BzgeiHCBeBN6ITCrAfwz45qJ9jt9vxvdvhbsMimmrIOilmoGsXgC4hBjJY8kjmj06vA880= root@truenas"
@@ -72,12 +85,33 @@
     autoScrub.enable = true;
     trim.enable = true;
   };
+
+  boot.zfs.extraPools = [ "DataDumpster" ];
 }
+
+# ── Before (on TrueNAS) ──
+# if any datasets are encrypted, download the keys first
+# Storage -> Export/Disconnect DataDumpster (do NOT tick "destroy data")
+# shut down and unplug the data disks so disko can't touch them
+
+# ── Installer (NixOS minimal ISO) ──
+# ip a                       # real interface name, put it in networking.interfaces
+# ls -l /dev/disk/by-id      # usb stick ids, put them in disko-config.nix
 
 # nix-shell -p git --run "git clone https://github.com/Java-Coffee1/Nix-Config.git /root/Nix-Config"
 
 # sudo nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- --mode destroy,format,mount --flake /root/Nix-Config#nas-nixos-btw
 
-# nixos-generate-config --root /mnt --show-hardware-config > /root/Nix-Config/hosts/nas-nixos-btw/hardware-configuration.nix
+# nixos-generate-config --no-filesystems --root /mnt --show-hardware-config > /root/Nix-Config/hosts/nas-nixos-btw/hardware-configuration.nix
+# uncomment ./hardware-configuration.nix in imports, then:
+# git -C /root/Nix-Config add hosts/nas-nixos-btw/hardware-configuration.nix
+
 # nixos-install --no-root-passwd --flake /root/Nix-Config#nas-nixos-btw
 # nixos-enter --root /mnt -c "passwd javi"
+# zpool export -a
+# reboot
+
+# ── After first boot ──
+# shut down, plug the data disks back in, boot
+# sudo zpool import -d /dev/disk/by-id DataDumpster
+# from now on boot.zfs.extraPools imports it on every boot
