@@ -11,6 +11,7 @@
     ## Storage
     ###########################
     ./modules/disko-config.nix
+    ./modules/nfs-server.nix
   ];
 
   ###########################
@@ -69,8 +70,6 @@
   ## Raid Setup (zfs mirror boot+root via disko; data pool imported manually, see ./modules/disko-config.nix)
   ###########################################
 
-  # required for zfs pools to auto-import at boot; must be 8 hex chars
-  # and unique per machine (not shared with any other host/clone).
   networking.hostId = "a1b2c3d4";
 
   boot.supportedFilesystems = [ "zfs" ];
@@ -82,11 +81,6 @@
     efiSupport = true;
     efiInstallAsRemovable = true;
     zfsSupport = true;
-    # disko auto-adds each disk here because of its EF02 (bios_boot) partition,
-    # which makes grub.nix inject an extra mirroredBoots entry that tries to
-    # install EFI grub into the global efiSysMountPoint ("/boot", not a real
-    # ESP). Our own mirroredBoots entries in disko-config.nix already cover
-    # both the BIOS and EFI installs per disk, so drop the auto-added list.
     devices = lib.mkForce [ ];
   };
 

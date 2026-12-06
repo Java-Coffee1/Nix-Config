@@ -27,62 +27,62 @@
   # disko-config.nix (which uses stable by-partlabel/dataset identifiers);
   # keeping nixos-generate-config's copies here would conflict with them.
 
-  fileSystems."/DataDumpster" = {
+  fileSystems."/mnt/DataDumpster" = {
     device = "DataDumpster";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/Live_Server_1" = {
+  fileSystems."/mnt/DataDumpster/Live_Server_1" = {
     device = "DataDumpster/Live_Server_1";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/Docker-Containers-Backup" = {
+  fileSystems."/mnt/DataDumpster/Docker-Containers-Backup" = {
     device = "DataDumpster/Docker-Containers-Backup";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/Docker-Containers" = {
+  fileSystems."/mnt/DataDumpster/Docker-Containers" = {
     device = "DataDumpster/Docker-Containers";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/Server-Backup" = {
+  fileSystems."/mnt/DataDumpster/Server-Backup" = {
     device = "DataDumpster/Server-Backup";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/Linux_Isos" = {
+  fileSystems."/mnt/DataDumpster/Linux_Isos" = {
     device = "DataDumpster/Linux_Isos";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/Photo-Backup" = {
+  fileSystems."/mnt/DataDumpster/Photo-Backup" = {
     device = "DataDumpster/Photo-Backup";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/cloud-data-dump" = {
+  fileSystems."/mnt/DataDumpster/cloud-data-dump" = {
     device = "DataDumpster/cloud-data-dump";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/data-dumpster" = {
+  fileSystems."/mnt/DataDumpster/data-dumpster" = {
     device = "DataDumpster/data-dumpster";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/shelvacu-data-dumpster-fire" = {
+  fileSystems."/mnt/DataDumpster/shelvacu-data-dumpster-fire" = {
     device = "DataDumpster/shelvacu-data-dumpster-fire";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/google-drive" = {
+  fileSystems."/mnt/DataDumpster/google-drive" = {
     device = "DataDumpster/google-drive";
     fsType = "zfs";
   };
 
-  fileSystems."/DataDumpster/postgresql-docker" = {
+  fileSystems."/mnt/DataDumpster/postgresql-docker" = {
     device = "DataDumpster/postgresql-docker";
     fsType = "zfs";
   };
