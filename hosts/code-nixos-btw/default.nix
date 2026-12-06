@@ -77,4 +77,9 @@
     httpIdleTimeoutMs = 2147483647;
     retry.provider.timeoutMs = 2147483647;
   };
+  fileSystems."/homelab/nfs/data-dumpster" = {
+    device = "10.30.30.101:/mnt/DataDumpster/data-dumpster";
+    fsType = "nfs";
+    options = [ "defaults" ];
+  };
 }
