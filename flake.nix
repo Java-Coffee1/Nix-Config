@@ -61,7 +61,6 @@
     };
 
     disko = {
-      ## declarative disk partitioning/formatting, used for nas-nixos-btw's zfs raid0 boot+root
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };

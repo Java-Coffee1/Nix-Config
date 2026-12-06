@@ -25,7 +25,10 @@ let
             type = "filesystem";
             format = "vfat";
             mountpoint = "/boot/efis/${baseNameOf device}";
-            mountOptions = [ "umask=0077" ];
+            mountOptions = [
+              "umask=0077"
+              "nofail"
+            ];
           };
         };
         # half of the mirrored /boot pool
