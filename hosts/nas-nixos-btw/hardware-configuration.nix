@@ -27,65 +27,65 @@
   # disko-config.nix (which uses stable by-partlabel/dataset identifiers);
   # keeping nixos-generate-config's copies here would conflict with them.
 
-  fileSystems."/mnt/DataDumpster" = {
-    device = "DataDumpster";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster" = {
+  #   device = "DataDumpster";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/Live_Server_1" = {
-    device = "DataDumpster/Live_Server_1";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/Live_Server_1" = {
+  #   device = "DataDumpster/Live_Server_1";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/Docker-Containers-Backup" = {
-    device = "DataDumpster/Docker-Containers-Backup";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/Docker-Containers-Backup" = {
+  #   device = "DataDumpster/Docker-Containers-Backup";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/Docker-Containers" = {
-    device = "DataDumpster/Docker-Containers";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/Docker-Containers" = {
+  #   device = "DataDumpster/Docker-Containers";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/Server-Backup" = {
-    device = "DataDumpster/Server-Backup";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/Server-Backup" = {
+  #   device = "DataDumpster/Server-Backup";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/Linux_Isos" = {
-    device = "DataDumpster/Linux_Isos";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/Linux_Isos" = {
+  #   device = "DataDumpster/Linux_Isos";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/Photo-Backup" = {
-    device = "DataDumpster/Photo-Backup";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/Photo-Backup" = {
+  #   device = "DataDumpster/Photo-Backup";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/cloud-data-dump" = {
-    device = "DataDumpster/cloud-data-dump";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/cloud-data-dump" = {
+  #   device = "DataDumpster/cloud-data-dump";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/data-dumpster" = {
-    device = "DataDumpster/data-dumpster";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/data-dumpster" = {
+  #   device = "DataDumpster/data-dumpster";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/shelvacu-data-dumpster-fire" = {
-    device = "DataDumpster/shelvacu-data-dumpster-fire";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/shelvacu-data-dumpster-fire" = {
+  #   device = "DataDumpster/shelvacu-data-dumpster-fire";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/google-drive" = {
-    device = "DataDumpster/google-drive";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/google-drive" = {
+  #   device = "DataDumpster/google-drive";
+  #   fsType = "zfs";
+  # };
 
-  fileSystems."/mnt/DataDumpster/postgresql-docker" = {
-    device = "DataDumpster/postgresql-docker";
-    fsType = "zfs";
-  };
+  # fileSystems."/mnt/DataDumpster/postgresql-docker" = {
+  #   device = "DataDumpster/postgresql-docker";
+  #   fsType = "zfs";
+  # };
 
   swapDevices = [ ];
 

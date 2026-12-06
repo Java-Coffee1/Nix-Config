@@ -90,6 +90,7 @@
   };
 
   boot.zfs.extraPools = [ "DataDumpster" ];
+  systemd.enableEmergencyMode = false;
 }
 
 # ── Before (on TrueNAS) ──
