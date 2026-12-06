@@ -37,7 +37,7 @@ in
     teams-for-linux
 
     # -- Games --
-    # modrinth-app
+    modrinth-app
     lunar-client
 
     # -- Media / Audio --
