@@ -59,11 +59,6 @@
       url = "github:kiriwalawren/nixflix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   }; # end of inputs
 
   outputs =
@@ -71,7 +66,6 @@
       nixpkgs,
       treefmt-nix,
       agenix,
-      disko,
       ...
     }@inputs:
     let
@@ -168,7 +162,6 @@
           modules = [
             inputs.hjem.nixosModules.default
             ./home/nas-admin/home.nix
-            disko.nixosModules.disko
           ];
         };
       };

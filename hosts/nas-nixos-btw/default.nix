@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 
 {
   imports = [
@@ -10,7 +10,6 @@
     ###########################
     ## Storage
     ###########################
-    ./modules/disko-config.nix
     ./modules/nfs-server.nix
   ];
 
@@ -19,44 +18,25 @@
   ###########################
 
   networking = {
-    useDHCP = false;
-    defaultGateway = {
-      address = "10.25.25.1";
-      interface = "eno1";
-    };
-    interfaces.eno1 = {
-      useDHCP = false;
+    useDHCP = false; # Disable global DHCP
+    interfaces.ens18 = {
+      useDHCP = false; # Disable DHCP on this specific interface
       ipv4.addresses = [
         {
-          address = "10.25.25.101";
-          prefixLength = 24;
+          address = "10.10.1.101"; # Your desired static IP
+          prefixLength = 24; # Subnet mask (24 = 255.255.255.0)
         }
       ];
     };
-    interfaces.eno2 = {
-      useDHCP = false;
-      ipv4.addresses = [
-        {
-          address = "10.30.30.101";
-          prefixLength = 24;
-        }
-      ];
-    };
+
+    defaultGateway = "10.10.1.1"; # Your router's IP address
 
     nameservers = [
       "10.1.2.10"
       "1.1.1.1"
       "8.8.8.8"
-    ];
+    ]; # DNS servers
   };
-
-  # Without this, replies to connections arriving on eno2 (e.g. NFS/ping from
-  # hosts outside 10.30.30.0/24) follow the eno1 default route instead, exit
-  # the wrong interface, and get silently dropped by pfSense's stateful match.
-  networking.localCommands = ''
-    ip rule add from 10.30.30.101 table 100
-    ip route add default via 10.30.30.1 dev eno2 table 100
-  '';
 
   ############################################
   ## Users & Security
@@ -75,22 +55,15 @@
   ];
 
   ###########################################
-  ## Raid Setup (zfs mirror boot+root via disko; data pool imported manually, see ./modules/disko-config.nix)
+  ## Boot drive (single disk, plain ext4; DataDumpster zfs pool imported manually, see comments below)
   ###########################################
 
   networking.hostId = "a1b2c3d4";
 
   boot.supportedFilesystems = [ "zfs" ];
-  boot.zfs.forceImportRoot = false;
 
-  boot.loader.efi.canTouchEfiVariables = false;
-  boot.loader.grub = {
-    enable = true;
-    efiSupport = true;
-    efiInstallAsRemovable = true;
-    zfsSupport = true;
-    devices = lib.mkForce [ ];
-  };
+  boot.loader.grub.enable = true;
+  boot.loader.grub.device = "/dev/sda";
 
   services.zfs = {
     autoScrub.enable = true;
@@ -104,17 +77,20 @@
 # ── Before (on TrueNAS) ──
 # if any datasets are encrypted, download the keys first
 # Storage -> Export/Disconnect DataDumpster (do NOT tick "destroy data")
-# shut down and unplug the data disks so disko can't touch them
+# shut down and unplug the data disks so the installer can't touch them
 
 # ── Installer (NixOS minimal ISO) ──
 # ip a                       # real interface name, put it in networking.interfaces
-# ls -l /dev/disk/by-id      # usb stick ids, put them in disko-config.nix
+# partition/format the new boot drive by hand, e.g.:
+#   parted /dev/sda -- mklabel msdos
+#   parted /dev/sda -- mkpart primary ext4 1MB 100%
+#   mkfs.ext4 -L nixos /dev/sda1
+#   mount /dev/disk/by-label/nixos /mnt
+# confirm the real device name and update boot.loader.grub.device above if it isn't /dev/sda
 
 # nix-shell -p git --run "git clone https://github.com/Java-Coffee1/Nix-Config.git /root/Nix-Config"
 
-# sudo nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- --mode destroy,format,mount --flake /root/Nix-Config#nas-nixos-btw
-
-# nixos-generate-config --no-filesystems --root /mnt --show-hardware-config > /root/Nix-Config/hosts/nas-nixos-btw/hardware-configuration.nix
+# nixos-generate-config --root /mnt --show-hardware-config > /root/Nix-Config/hosts/nas-nixos-btw/hardware-configuration.nix
 # uncomment ./hardware-configuration.nix in imports, then:
 # git -C /root/Nix-Config add hosts/nas-nixos-btw/hardware-configuration.nix
 
