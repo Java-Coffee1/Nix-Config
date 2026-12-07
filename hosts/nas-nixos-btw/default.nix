@@ -50,6 +50,14 @@
     ];
   };
 
+  # Without this, replies to connections arriving on eno2 (e.g. NFS/ping from
+  # hosts outside 10.30.30.0/24) follow the eno1 default route instead, exit
+  # the wrong interface, and get silently dropped by pfSense's stateful match.
+  networking.localCommands = ''
+    ip rule add from 10.30.30.101 table 100
+    ip route add default via 10.30.30.1 dev eno2 table 100
+  '';
+
   ############################################
   ## Users & Security
   ############################################
