@@ -55,7 +55,7 @@
   ##########################
 
   fileSystems."/homelab/nfs/linux-isos" = {
-    device = "10.30.30.101:/mnt/DataDumpster/Linux_Isos";
+    device = "10.10.1.101:/mnt/DataDumpster/Linux_Isos";
     fsType = "nfs";
     options = [ "defaults" ];
   };

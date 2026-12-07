@@ -521,6 +521,26 @@
         "url": "ssh://git@git.uninsane.org/java/pawprints-arcade.git"
       }
     },
+    "phonecam": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796347093,
+        "narHash": "sha256-4HoFcbJRJvFywICNEb0D1LzqWLENRP6hoHzLV2+Hhe8=",
+        "ref": "refs/heads/main",
+        "rev": "43ec5ab05a01b52c3d8eb9a77e8c202da7f5973b",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@git.uninsane.org/java/phonecam.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@git.uninsane.org/java/phonecam.git"
+      }
+    },
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
@@ -588,6 +608,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
         "pawprints-arcade": "pawprints-arcade",
+        "phonecam": "phonecam",
         "treefmt-nix": "treefmt-nix_4",
         "wallpapers": "wallpapers"
       }

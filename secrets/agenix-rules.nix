@@ -152,6 +152,10 @@ in
     javi
     hostkey-homelab
   ];
+  "homelab-nixos-btw/phonecam-hash.age".publicKeys = [
+    javi
+    hostkey-homelab
+  ];
 
   ###################################
   ## email-nixos-btw

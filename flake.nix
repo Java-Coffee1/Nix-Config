@@ -59,6 +59,11 @@
       url = "github:kiriwalawren/nixflix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    phonecam = {
+      url = "git+ssh://git@git.uninsane.org/java/phonecam.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   }; # end of inputs
 
   outputs =

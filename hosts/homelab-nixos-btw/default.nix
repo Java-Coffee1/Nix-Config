@@ -24,6 +24,7 @@
     ../../modules/lab/granfana.nix
     ../../modules/lab/navidrome.nix
     ../../modules/lab/gitea.nix
+    ../../modules/lab/phonecam.nix
   ];
 
   #######################
@@ -130,13 +131,13 @@
   };
 
   fileSystems."/homelab/nfs/data-dumpster" = {
-    device = "10.10.10.1.101:/mnt/DataDumpster/data-dumpster";
+    device = "10.10.1.101:/mnt/DataDumpster/data-dumpster";
     fsType = "nfs";
     options = [ "defaults" ];
   };
 
   fileSystems."/homelab/nfs/linux-isos" = {
-    device = "10.10.1.101/mnt/DataDumpster/Linux_Isos";
+    device = "10.10.1.101:/mnt/DataDumpster/Linux_Isos";
     fsType = "nfs";
     options = [ "defaults" ];
   };
