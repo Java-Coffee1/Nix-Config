@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, config, ... }:
 
 {
   age.secrets.phonecam-hash.file = ../../secrets/homelab-nixos-btw/phonecam-hash.age;
@@ -6,7 +6,9 @@
   services.phonecam = {
     enable = true;
     port = 8095; # listens on 127.0.0.1
-    passwordHashFile = "/homelab/secrets/phonecam-hash";
+    passwordHashFile = config.age.secrets.phonecam-hash.path;
+    tracker.enable = true;
+    dataDir = "/homelab/phonecam";
   };
   services.traefik.dynamicConfigOptions.http = {
     routers.phonecam = {

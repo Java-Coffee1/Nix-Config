@@ -86,11 +86,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795982659,
-        "narHash": "sha256-fiweQfHqwEaYXDzVtqWlgJr08HDGGCfXBIAYXijB4L8=",
+        "lastModified": 1796566465,
+        "narHash": "sha256-N/jDoUCHaGbZfc9jMjxAxjLsc0wbxWsF3ivWR41YOMQ=",
         "owner": "9001",
         "repo": "copyparty",
-        "rev": "a0a2d5211d7196c5fdc485a58b3e4fb94aa0b177",
+        "rev": "c61965396b3f61c284fc90c49bd22672e2b91a00",
         "type": "github"
       },
       "original": {
@@ -271,11 +271,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796154056,
-        "narHash": "sha256-DkRA+RQwsUdGTZtZgU0RWxESQhKTm56qthgljxkSyDs=",
+        "lastModified": 1796706492,
+        "narHash": "sha256-PErAbeXprEdXEYwP8PeAhT4clc8hWnipRWXhpNwX+N8=",
         "ref": "refs/heads/main",
-        "rev": "9ef94d1bdebf816c322def1fc0264565d8d07cd1",
-        "revCount": 42,
+        "rev": "47d4858eb3ba6e89fda53dd3f79c57f32dea2dad",
+        "revCount": 47,
         "type": "git",
         "url": "ssh://git@git.uninsane.org/java/media-tools.git"
       },
@@ -528,11 +528,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796347093,
-        "narHash": "sha256-4HoFcbJRJvFywICNEb0D1LzqWLENRP6hoHzLV2+Hhe8=",
+        "lastModified": 1796841855,
+        "narHash": "sha256-D480dwjJxI/2qqlHBHcEHi/u7tD7TREpnq9J26tDo0o=",
         "ref": "refs/heads/main",
-        "rev": "43ec5ab05a01b52c3d8eb9a77e8c202da7f5973b",
-        "revCount": 1,
+        "rev": "22c48cf225a26ef7788c434e75bc5c3d437cd578",
+        "revCount": 42,
         "type": "git",
         "url": "ssh://git@git.uninsane.org/java/phonecam.git"
       },

@@ -27,4 +27,11 @@
       description = "Root of the NFS mounts.";
     };
   };
+
+  options.isNFS = {
+    true = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+    };
+  };
 }

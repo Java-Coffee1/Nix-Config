@@ -20,6 +20,7 @@ in
     ../lazy-scripts/fw/app-focus-or-launch.nix
     ../lazy-scripts/fw/macropad.nix
     ../lazy-scripts/fw/ipad-monitor.nix
+    ../lazy-scripts/fw/dl-script.nix
   ];
   environment.systemPackages = with pkgs; [
     fwupd
