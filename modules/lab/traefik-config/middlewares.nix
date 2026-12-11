@@ -20,8 +20,8 @@
     };
 
     middlewares-rate-limit.rateLimit = {
-      average = 100;
-      burst = 50;
+      average = 300;
+      burst = 500;
     };
 
     middlewares-compress.compress = { };

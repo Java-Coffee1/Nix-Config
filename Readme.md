@@ -29,53 +29,61 @@ Full tree (regenerate with `lazy-scripts/gen-readme-tree.sh`):
 <!-- repo-tree:start -->
 ```
 .
+├── core
 ├── home
-│   └── javi
-│       ├── dotfiles
-│       │   ├── dolphin
-│       │   │   └── color-schemes
-│       │   │       └── OrchisDark.colors
-│       │   ├── hyprland
-│       │   │   ├── hyprland.lua
-│       │   │   ├── keybindings.lua
-│       │   │   ├── var.lua
-│       │   │   └── windows_and_workspaces.lua
-│       │   ├── kitty
-│       │   │   ├── carbonfox.conf
-│       │   │   └── kitty.conf
-│       │   ├── kvantum
-│       │   │   ├── Default#
-│       │   │   │   └── Default#.kvconfig
-│       │   │   ├── Orchis
-│       │   │   │   ├── OrchisDark.kvconfig
-│       │   │   │   ├── OrchisDark.svg
-│       │   │   │   ├── Orchis.kvconfig
-│       │   │   │   └── Orchis.svg
-│       │   │   ├── Utterly-Nord
-│       │   │   │   ├── LICENSE.md
-│       │   │   │   ├── Nord.patchconfig
-│       │   │   │   ├── Utterly-Nord.kvconfig
-│       │   │   │   └── Utterly-Nord.svg
-│       │   │   └── kvantum.kvconfig
-│       │   ├── noctalia
-│       │   │   └── noctalia-config.toml
-│       │   ├── nvim
-│       │   │   └── init.lua
-│       │   ├── qmk
-│       │   │   └── framework-macropad
-│       │   │       ├── config.h
-│       │   │       ├── keymap.c
-│       │   │       └── readme.md
-│       │   ├── vim
-│       │   │   └── vimrc
-│       │   └── yazi
-│       │       ├── keymap.toml
-│       │       ├── theme.toml
-│       │       └── yazi.toml
-│       ├── home.nix
-│       └── javi-options.nix
+│   ├── javi
+│   │   ├── dotfiles
+│   │   │   ├── dolphin
+│   │   │   │   └── color-schemes
+│   │   │   │       └── OrchisDark.colors
+│   │   │   ├── hyprland
+│   │   │   │   ├── hyprland.lua
+│   │   │   │   ├── keybindings.lua
+│   │   │   │   ├── var.lua
+│   │   │   │   └── windows_and_workspaces.lua
+│   │   │   ├── kitty
+│   │   │   │   ├── carbonfox.conf
+│   │   │   │   ├── kitty.conf
+│   │   │   │   └── rose-pine-moon.conf
+│   │   │   ├── kvantum
+│   │   │   │   ├── Default#
+│   │   │   │   │   └── Default#.kvconfig
+│   │   │   │   ├── Orchis
+│   │   │   │   │   ├── OrchisDark.kvconfig
+│   │   │   │   │   ├── OrchisDark.svg
+│   │   │   │   │   ├── Orchis.kvconfig
+│   │   │   │   │   └── Orchis.svg
+│   │   │   │   ├── Utterly-Nord
+│   │   │   │   │   ├── LICENSE.md
+│   │   │   │   │   ├── Nord.patchconfig
+│   │   │   │   │   ├── Utterly-Nord.kvconfig
+│   │   │   │   │   └── Utterly-Nord.svg
+│   │   │   │   └── kvantum.kvconfig
+│   │   │   ├── noctalia
+│   │   │   │   └── noctalia-config.toml
+│   │   │   ├── nvim
+│   │   │   │   └── init.lua
+│   │   │   ├── qmk
+│   │   │   │   └── framework-macropad
+│   │   │   │       ├── config.h
+│   │   │   │       ├── keymap.c
+│   │   │   │       └── readme.md
+│   │   │   ├── vim
+│   │   │   │   └── vimrc
+│   │   │   └── yazi
+│   │   │       ├── keymap.toml
+│   │   │       ├── theme.toml
+│   │   │       └── yazi.toml
+│   │   └── home.nix
+│   ├── nas-admin
+│   │   └── home.nix
+│   ├── common.nix
+│   └── options.nix
 ├── hosts
 │   ├── code-nixos-btw
+│   │   ├── default.nix
+│   │   └── hardware-configuration.nix
+│   ├── email-nixos-btw
 │   │   ├── default.nix
 │   │   └── hardware-configuration.nix
 │   ├── fw-nixos-btw
@@ -85,22 +93,31 @@ Full tree (regenerate with `lazy-scripts/gen-readme-tree.sh`):
 │   ├── homelab-nixos-btw
 │   │   ├── default.nix
 │   │   └── hardware-configuration.nix
-│   ├── javi-email
-│   │   ├── default.nix
-│   │   └── hardware-configuration.nix
 │   ├── linux-iso-btw
 │   │   ├── default.nix
 │   │   └── hardware-configuration.nix
 │   ├── nas-nixos-btw
+│   │   ├── modules
+│   │   │   └── nfs-server.nix
 │   │   ├── default.nix
-│   │   └── disko.nix
+│   │   └── hardware-configuration.nix
 │   ├── net-nixos-btw
 │   │   └── default.nix
-│   └── server12-nixos-btw
-│       └── default.nix
+│   ├── server12-nixos-btw
+│   │   └── default.nix
+│   └── common.nix
 ├── lazy-scripts
+│   ├── email
+│   │   ├── bash-scripts
+│   │   │   ├── email-backup.sh
+│   │   │   └── email-restore.sh
+│   │   ├── default.nix
+│   │   ├── email-backup.nix
+│   │   ├── email-restore.nix
+│   │   └── stalwart-healthcheck.nix
 │   ├── fw
 │   │   ├── app-focus-or-launch.nix
+│   │   ├── dl-script.nix
 │   │   ├── ipad-monitor.nix
 │   │   └── macropad.nix
 │   ├── lab
@@ -115,10 +132,15 @@ Full tree (regenerate with `lazy-scripts/gen-readme-tree.sh`):
 │   │   ├── postgres-backup.nix
 │   │   ├── readme.md
 │   │   └── shel-backup-server.nix
+│   ├── __pycache__
+│   │   └── hdmi-stream.cpython-313.pyc
 │   ├── fix-wifi.sh
-│   └── gen-readme-tree.sh
+│   ├── gen-readme-tree.sh
+│   ├── hdmi-stream.py
+│   └── hdmi-stream.sh
 ├── modules
 │   ├── apps
+│   │   ├── cursefoge.nix
 │   │   ├── discord.nix
 │   │   ├── eez-studio.nix
 │   │   ├── firefox.nix
@@ -135,6 +157,7 @@ Full tree (regenerate with `lazy-scripts/gen-readme-tree.sh`):
 │   │   ├── llama.nix
 │   │   └── pi.nix
 │   ├── email
+│   │   ├── postgress.nix
 │   │   └── salwart.nix
 │   ├── lab
 │   │   ├── traefik-config
@@ -142,6 +165,7 @@ Full tree (regenerate with `lazy-scripts/gen-readme-tree.sh`):
 │   │   │   ├── routes.nix
 │   │   │   └── tcp.nix
 │   │   ├── virtualization
+│   │   │   ├── bulwark.nix
 │   │   │   ├── dumdo.nix
 │   │   │   └── vaultwarden.nix
 │   │   ├── authentik.nix
@@ -153,20 +177,23 @@ Full tree (regenerate with `lazy-scripts/gen-readme-tree.sh`):
 │   │   ├── jellyfin.nix
 │   │   ├── navidrome.nix
 │   │   ├── outline.nix
+│   │   ├── phonecam.nix
 │   │   ├── postgress.nix
 │   │   ├── traefik.nix
 │   │   └── website.nix
 │   ├── linux-iso
 │   │   ├── nixflix.nix
 │   │   └── qbittorrent.nix
-│   ├── nas
-│   │   └── default.nix
 │   ├── activate-nix.nix
 │   ├── default.nix
-│   └── fw-modules.nix
-├── overlay
-│   └── default.nix
+│   ├── fw-modules.nix
+│   ├── module-template.nix
+│   └── module-test.nix
 ├── secrets
+│   ├── email-nixos-btw
+│   │   ├── stalwart-backup-discord-webhook.age
+│   │   ├── stalwart-backup-ssh-key.age
+│   │   └── stalwart-env.age
 │   ├── fw-nixos-btw
 │   │   └── wg-private-fw.age
 │   ├── homelab-nixos-btw
@@ -186,6 +213,7 @@ Full tree (regenerate with `lazy-scripts/gen-readme-tree.sh`):
 │   │   ├── outline-oidc.age
 │   │   ├── outline-secret-key.age
 │   │   ├── outline-utils-secret.age
+│   │   ├── phonecam-hash.age
 │   │   ├── postgres-password.age
 │   │   └── yt-dl-password.age
 │   ├── linux-iso-btw
@@ -206,7 +234,7 @@ Full tree (regenerate with `lazy-scripts/gen-readme-tree.sh`):
 ├── todo.md
 └── treefmt.nix
 
-45 directories, 132 files
+50 directories, 155 files
 ```
 <!-- repo-tree:end -->
 

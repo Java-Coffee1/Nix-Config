@@ -10,7 +10,6 @@
     ../../modules/linux-iso/nixflix.nix
     ../../modules/linux-iso/qbittorrent.nix
   ];
-
   ##########################
   ## Boot
   ##########################
