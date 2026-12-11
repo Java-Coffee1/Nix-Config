@@ -169,6 +169,14 @@
             ./home/nas-admin/home.nix
           ];
         };
+
+        pterodactyl-nixos-btw = mkHost {
+          name = "pterodactyl-nixos-btw";
+          modules = [
+            inputs.hjem.nixosModules.default
+            ./home/javi/home.nix
+          ];
+        };
       };
     };
 }
