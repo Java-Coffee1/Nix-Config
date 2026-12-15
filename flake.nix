@@ -174,8 +174,8 @@
           ];
         };
 
-        pterodactyl-nixos-btw = mkHost {
-          name = "pterodactyl-nixos-btw";
+        game-nixos-btw = mkHost {
+          name = "game-nixos-btw";
           modules = [
             inputs.hjem.nixosModules.default
             ./home/javi/home.nix

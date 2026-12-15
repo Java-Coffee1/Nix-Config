@@ -59,7 +59,7 @@
       code "code-nixos-btw:ssh.javamurray.com:2700"
       email "email-nixos-btw:23.130.212.203:22"
       nas "nas-nixos-btw:10.10.1.101:22"
-      game "pterodactyl-nixos-btw:10.10.1.200:22" 
+      game "game-nixos-btw:10.10.1.200:22" 
     )
 
     function _nix_host() {
