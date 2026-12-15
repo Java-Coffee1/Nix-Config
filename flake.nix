@@ -65,7 +65,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     crafty = {
-      url = "git+ssh://git@git.uninsane.org/java/crafty-4.git?ref=oidc";
+      url = "git+ssh://git@git.uninsane.org/java/crafty-4.git?ref=refs/tags/v4.11.1-oidc.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   }; # end of inputs

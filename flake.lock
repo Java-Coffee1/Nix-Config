@@ -106,16 +106,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797302967,
-        "narHash": "sha256-/pADDjcksG5CfFoE4GnSGIoXErtrpvZin+7xRD3rags=",
-        "ref": "oidc",
-        "rev": "967f5fa87623d2a3b2f6f9397736f0eb5a728ec1",
-        "revCount": 6493,
+        "lastModified": 1797308192,
+        "narHash": "sha256-n157X6qwV60qQlkwS0NntGGSyhuiHCDWcsrhgIwXkZM=",
+        "ref": "refs/tags/v4.11.1-oidc.2",
+        "rev": "fd9809ef4f0ab2a41a2bd7a78dbe00686477ca9e",
+        "revCount": 6500,
         "type": "git",
         "url": "ssh://git@git.uninsane.org/java/crafty-4.git"
       },
       "original": {
-        "ref": "oidc",
+        "ref": "refs/tags/v4.11.1-oidc.2",
         "type": "git",
         "url": "ssh://git@git.uninsane.org/java/crafty-4.git"
       }

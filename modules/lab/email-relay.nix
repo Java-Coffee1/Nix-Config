@@ -1,5 +1,5 @@
 { config, lib, ... }: {
-  age.secrets.smtp.file = ../../secrets/homelab-nixos-btw/mailjet_email_token.age;
+  age.secrets.email-relay.file = ../../secrets/homelab-nixos-btw/email-relay.age;
   services.postfix = {
     enable = true;
     settings.master.smtp_inet.name = lib.mkForce "2525";
@@ -11,7 +11,7 @@
         "10.30.30.101/32"
         # "10.25.25.138/32"
       ];
-      relayhost = [ "[in-v3.mailjet.com]:465" ];
+      relayhost = [ "[mail.jv.ax]:465" ];
       message_size_limit = 5242880;
 
       smtp_tls_security_level = "encrypt";
@@ -19,7 +19,7 @@
 
       smtp_sasl_auth_enable = true;
       smtp_sasl_security_options = "noanonymous";
-      smtp_sasl_password_maps = "texthash:${config.age.secrets.smtp.path}";
+      smtp_sasl_password_maps = "texthash:${config.age.secrets.email-relay.path}";
     };
   };
 

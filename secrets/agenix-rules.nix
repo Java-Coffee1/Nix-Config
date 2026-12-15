@@ -90,6 +90,10 @@ in
     javi
     hostkey-homelab
   ];
+  "homelab-nixos-btw/email-relay.age".publicKeys = [
+    javi
+    hostkey-homelab
+  ];
   "homelab-nixos-btw/postgres-password.age".publicKeys = [
     javi
     hostkey-homelab

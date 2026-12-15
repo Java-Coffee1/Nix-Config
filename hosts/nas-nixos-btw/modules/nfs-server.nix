@@ -1,8 +1,9 @@
 { ... }:
 
 let
-  nfsUid = 3000;
-  nfsGid = 3000;
+  uids = import ../../../modules/shared-uids.nix;
+  nfsUid = uids.nfsshare;
+  nfsGid = uids.nfsshare;
   squash = "all_squash,anonuid=${toString nfsUid},anongid=${toString nfsGid}";
   exportDirs = [
     "/mnt/DataDumpster/data-dumpster"
@@ -17,6 +18,9 @@ let
     "/mnt/DataDumpster/google-drive"
     "/mnt/DataDumpster/postgresql-docker"
   ];
+
+  ##DataBase Backups DIR
+  craftyBackupsDir = "/mnt/DataDumpster/data-dumpster/backups/crafty-backups";
 in
 {
   users.groups.nfsshare.gid = nfsGid;
@@ -37,6 +41,21 @@ in
     }) exportDirs
   );
 
+  # crafty's real uid/gid, not a username - "crafty" the user only exists on
+  # game-nixos-btw, but tmpfiles accepts a numeric id directly.
+  systemd.tmpfiles.settings."00-nfs-share-crafty-backups" = {
+    "/mnt/DataDumpster/data-dumpster/backups".d = {
+      user = "nfsshare";
+      group = "nfsshare";
+      mode = "0770";
+    };
+    ${craftyBackupsDir}.d = {
+      user = toString uids.crafty;
+      group = toString uids.crafty;
+      mode = "0750";
+    };
+  };
+
   services.nfs.server = {
     enable = true;
     # fixed ports for NFSv3 so the firewall can allow them
@@ -55,6 +74,7 @@ in
       /mnt/DataDumpster/shelvacu-data-dumpster-fire 10.10.1.0/24(rw,sync,no_subtree_check,${squash})
       /mnt/DataDumpster/google-drive 10.10.1.0/24(rw,sync,no_subtree_check,${squash})
       /mnt/DataDumpster/postgresql-docker 10.10.1.0/24(rw,sync,no_subtree_check,${squash})
+      ${craftyBackupsDir} 10.10.1.0/24(rw,sync,no_subtree_check)
     '';
   };
 

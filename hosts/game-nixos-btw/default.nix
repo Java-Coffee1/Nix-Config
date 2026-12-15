@@ -62,4 +62,13 @@
     fsType = "nfs";
     options = [ "defaults" ];
   };
+
+  # separate export, nested at the same local path, so crafty's backups get
+  # real (non-squashed) ownership on the NAS instead of inheriting
+  # data-dumpster's all_squash - see nas-nixos-btw/modules/nfs-server.nix
+  fileSystems."/homelab/nfs/data-dumpster/backups/crafty-backups" = {
+    device = "10.10.1.101:/mnt/DataDumpster/data-dumpster/backups/crafty-backups";
+    fsType = "nfs";
+    options = [ "defaults" ];
+  };
 }

@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 let
   dataEtc = "/homelab/stalwart/etc";
   dataDir = "/homelab/stalwart/data";
