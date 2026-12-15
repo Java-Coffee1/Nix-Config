@@ -9,7 +9,9 @@
     ###########################
     ## Pterodactyl
     ###########################
-    ./modules/pterodactyl.nix
+    ./modules/panel.nix
+    ./modules/postgres.nix
+    ./modules/wings.nix
   ];
   ########################
   ## Boot
@@ -58,7 +60,7 @@
   ];
   
   fileSystems."/homelab/nfs/data-dumpster" = {
-    device = "10.30.30.101:/mnt/DataDumpster/data-dumpster";
+    device = "10.10.1.101:/mnt/DataDumpster/data-dumpster";
     fsType = "nfs";
     options = [ "defaults" ];
   };

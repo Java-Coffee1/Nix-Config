@@ -108,6 +108,10 @@ in
       url = "http://10.10.1.105:8012";
       middlewares = authentik;
     })
+    (mkApp "mc-panel" {
+      host = "mc-panel.jv.ax";
+      url = "http://10.10.1.200:8090";
+    })
     (mkApp "bulwark" {
       host = "jmail.jv.ax";
       url = "http://127.0.0.1:8092";
