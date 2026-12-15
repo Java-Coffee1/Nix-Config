@@ -9,9 +9,7 @@
     ###########################
     ## Pterodactyl
     ###########################
-    ./modules/panel.nix
-    ./modules/postgres.nix
-    ./modules/wings.nix
+    ./modules/crafty.nix
   ];
   ########################
   ## Boot
@@ -58,7 +56,7 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxWxbeAk3VSguxZl9MzZ93ztk3SgwlRKs94TzE6Cjzm iPhonekey"
 
   ];
-  
+
   fileSystems."/homelab/nfs/data-dumpster" = {
     device = "10.10.1.101:/mnt/DataDumpster/data-dumpster";
     fsType = "nfs";

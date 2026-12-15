@@ -64,6 +64,10 @@
       url = "git+ssh://git@git.uninsane.org/java/phonecam.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    crafty = {
+      url = "git+ssh://git@git.uninsane.org/java/crafty-4.git?ref=oidc";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   }; # end of inputs
 
   outputs =

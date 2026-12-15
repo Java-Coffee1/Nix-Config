@@ -20,6 +20,12 @@ let
   ## email-nixos-btw ssh host key
   ###################################
   hostkey-email = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEnFlJw+NyDbXdS3EyrZujhPJ5dPy8rIFwQFhizFns4g root@nixos";
+  ###################################
+  ## pterodactyl-nixos-btw ssh host key
+  ## (from ~/.ssh/known_hosts for 10.10.1.200 - re-verify with
+  ## `ssh-keyscan 10.10.1.200` if this host was reinstalled recently)
+  ###################################
+  hostkey-pterodactyl = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJCuyy0ifykUy5AGGN37Qb82kJL3CQ88d8pKGqNAfvDR root@pterodactyl-nixos-btw";
 in
 {
   ###################################
@@ -171,6 +177,14 @@ in
   "email-nixos-btw/stalwart-backup-discord-webhook.age".publicKeys = [
     javi
     hostkey-email
+  ];
+
+  ###################################
+  ## pterodactyl-nixos-btw
+  ###################################
+  "pterodactyl-nixos-btw/crafty-oidc-secret.age".publicKeys = [
+    javi
+    hostkey-pterodactyl
   ];
 
 }

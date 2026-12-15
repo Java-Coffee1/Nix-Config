@@ -99,6 +99,27 @@
         "type": "github"
       }
     },
+    "crafty": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797302967,
+        "narHash": "sha256-/pADDjcksG5CfFoE4GnSGIoXErtrpvZin+7xRD3rags=",
+        "ref": "oidc",
+        "rev": "967f5fa87623d2a3b2f6f9397736f0eb5a728ec1",
+        "revCount": 6493,
+        "type": "git",
+        "url": "ssh://git@git.uninsane.org/java/crafty-4.git"
+      },
+      "original": {
+        "ref": "oidc",
+        "type": "git",
+        "url": "ssh://git@git.uninsane.org/java/crafty-4.git"
+      }
+    },
     "declarative-jellyfin": {
       "inputs": {
         "nix-fast-build": "nix-fast-build",
@@ -596,6 +617,7 @@
         "agenix": "agenix",
         "authentiknix": "authentiknix",
         "copyparty": "copyparty",
+        "crafty": "crafty",
         "declarative-jellyfin": "declarative-jellyfin",
         "government_crow_website": "government_crow_website",
         "hjem": "hjem",
