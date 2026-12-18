@@ -16,6 +16,8 @@
     tmux
     btop
     openssl
+    eza
+    man
 
     cargo
     rustc

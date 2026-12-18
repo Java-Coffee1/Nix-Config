@@ -13,6 +13,7 @@
     ../../modules/lab/website.nix
     ../../modules/lab/postgress.nix
     ../../modules/lab/authentik.nix
+    ../../modules/lab/authelia.nix
     ../../modules/lab/virtualization/vaultwarden.nix
     ../../modules/lab/virtualization/bulwark.nix
     ../../modules/lab/outline.nix

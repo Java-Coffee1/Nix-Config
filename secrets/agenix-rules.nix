@@ -35,6 +35,10 @@ in
     javi
     hostkey
   ];
+  "fw-nixos-btw/cf_api_token.age".publicKeys = [
+    javi
+    hostkey
+  ];
 
   ###################################
   ## linux-iso-btw
@@ -107,6 +111,14 @@ in
     hostkey-homelab
   ];
   "homelab-nixos-btw/authentik-token.age".publicKeys = [
+    javi
+    hostkey-homelab
+  ];
+  "homelab-nixos-btw/authelia-jwt-secret.age".publicKeys = [
+    javi
+    hostkey-homelab
+  ];
+  "homelab-nixos-btw/authelia-storage-encryption-key.age".publicKeys = [
     javi
     hostkey-homelab
   ];
