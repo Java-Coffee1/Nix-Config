@@ -34,10 +34,12 @@
   };
 
   age.secrets.translink-api-key.file = ../../secrets/homelab-nixos-btw/translink-api-key.age;
+  age.secrets.tomtom-api-key.file = ../../secrets/homelab-nixos-btw/tomtom-api-key.age;
   services.translink-map = {
     enable = true;
     port = 8096;
     apiKeyFile = config.age.secrets.translink-api-key.path;
+    tomtomKeyFile = config.age.secrets.tomtom-api-key.path;
   };
 
   systemd.tmpfiles.rules = [

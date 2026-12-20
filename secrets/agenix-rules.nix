@@ -182,6 +182,10 @@ in
     javi
     hostkey-homelab
   ];
+  "homelab-nixos-btw/tomtom-api-key.age".publicKeys = [
+    javi
+    hostkey-homelab
+  ];
 
   ###################################
   ## email-nixos-btw
