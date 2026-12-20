@@ -4,6 +4,7 @@
   imports = [
     "${inputs.pawprints-arcade}"
     inputs.media-tools.nixosModules.default
+    inputs.translink-map.nixosModules.default
   ];
   services.pawprints-arcade.dataDir = "/homelab/hundred-hues";
   services.pawprints-arcade.admins = [ "javi" ];
@@ -30,6 +31,13 @@
       dataDir = "/homelab/media-tools-stems";
     };
     backgroundRemoval.enable = true;
+  };
+
+  age.secrets.translink-api-key.file = ../../secrets/homelab-nixos-btw/translink-api-key.age;
+  services.translink-map = {
+    enable = true;
+    port = 8096;
+    apiKeyFile = config.age.secrets.translink-api-key.path;
   };
 
   systemd.tmpfiles.rules = [
@@ -135,5 +143,13 @@
     };
     http.middlewares.media-tools-auth.forwardAuth.address = "http://127.0.0.1:8099/auth/check";
     http.services.media-tools-stems.loadBalancer.servers = [ { url = "http://127.0.0.1:8100"; } ];
+
+    http.routers.translink-map = {
+      rule = "Host(`translink.jv.ax`)";
+      entryPoints = [ "https-web" ];
+      service = "translink-map";
+      tls.certResolver = "letsencrypt";
+    };
+    http.services.translink-map.loadBalancer.servers = [ { url = "http://127.0.0.1:8096"; } ];
   };
 }

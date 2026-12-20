@@ -21,7 +21,7 @@ in
     ../lazy-scripts/fw/macropad.nix
     ../lazy-scripts/fw/ipad-monitor.nix
     ../lazy-scripts/fw/dl-script.nix
-    ../lazy-scripts/fw/mcdns.nix
+    # ../lazy-scripts/fw/mcdns.nix
   ];
   environment.systemPackages = with pkgs; [
     fwupd

@@ -178,6 +178,10 @@ in
     javi
     hostkey-homelab
   ];
+  "homelab-nixos-btw/translink-api-key.age".publicKeys = [
+    javi
+    hostkey-homelab
+  ];
 
   ###################################
   ## email-nixos-btw
@@ -202,5 +206,18 @@ in
     javi
     hostkey-game
   ];
+
+  ###################################
+  ## authentik-nixos-btw
+  ## Not installed yet, so there's no real host key to add here - these can
+  ## be encrypted/edited now, but this host can't actually decrypt them
+  ## until you ssh-keyscan it post-install and add its key, then `agenix -r`.
+  ## See the install comment at the bottom of
+  ## hosts/authentik-nixos-btw/default.nix.
+  ###################################
+  "authentik-nixos-btw/authentik-docker-secret-key.age".publicKeys = [ javi ];
+  "authentik-nixos-btw/authentik-docker-postgres-password.age".publicKeys = [ javi ];
+  "authentik-nixos-btw/authentik-docker-redis-password.age".publicKeys = [ javi ];
+  "authentik-nixos-btw/msmtpd-smtp-password.age".publicKeys = [ javi ];
 
 }

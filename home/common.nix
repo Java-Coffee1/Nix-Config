@@ -21,6 +21,7 @@
   ## since hjem.users.<name>.files has to name the specific user)
   environment.shellAliases = lib.mkIf config.javi.inheritShell {
     vim = "nvim";
+    vi = "nvim";
     s = "kitten ssh";
     fw-switch = "nh os switch ~/Nix-Config -H fw-nixos-btw";
     fw-rollback = "nh os rollback";
@@ -59,7 +60,8 @@
       code "code-nixos-btw:ssh.javamurray.com:2700"
       email "email-nixos-btw:23.130.212.203:22"
       nas "nas-nixos-btw:10.10.1.101:22"
-      game "game-nixos-btw:10.10.1.200:22" 
+      game "game-nixos-btw:10.10.1.200:22"
+      auth "authentik-nixos-btw:10.10.1.106:22"
     )
 
     function _nix_host() {
