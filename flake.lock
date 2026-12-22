@@ -672,11 +672,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797975518,
-        "narHash": "sha256-dT/jTEeTLH3DVaxVdsYIBcif0mkTb5Njx6ya6D0W41E=",
+        "lastModified": 1797979442,
+        "narHash": "sha256-4wdX7Gm6dFZI+Jwq/rWfR6ZlCd/tOH2fdEeW2OYfouY=",
         "ref": "refs/heads/main",
-        "rev": "7dc422c609a5f002646b40196a6bfdd84b66b707",
-        "revCount": 24,
+        "rev": "03ba6c85ad3ed595131f1ea95ec1a7e07d83f4ea",
+        "revCount": 25,
         "type": "git",
         "url": "ssh://git@git.uninsane.org/java/translink-map.git"
       },
