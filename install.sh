@@ -50,13 +50,19 @@ if [ -n "$DISK" ]; then
     PART="${DISK}p1"
   fi
 
+  # Unmount anything left over from an earlier run
+  if mountpoint -q /mnt; then
+    umount -R /mnt
+  fi
+
   parted -s "$DISK" -- mklabel msdos
   parted -s "$DISK" -- mkpart primary 1MB 100%
   parted -s "$DISK" -- set 1 boot on
   udevadm settle
 
   mkfs.ext4 -F -L nixos "$PART"
-  mount "$PART" /mnt
+  udevadm settle
+  mount -t ext4 "$PART" /mnt
 fi
 
 ############################################
