@@ -7,7 +7,7 @@
       apps-nixos-btw = {
         entryPoints = [ "https-web" ];
         # '' string so the \. in the regex stays a literal backslash
-        rule = ''HostSNI(`a.jv.ax`) || HostSNIRegexp(`^[^.]+\.a\.jv\.ax$`) || HostSNI(`translink.jv.ax`)'';
+        rule = ''HostSNI(`a.jv.ax`) || HostSNIRegexp(`^[^.]+\.a\.jv\.ax$`) || HostSNI(`translink.jv.ax`) || HostSNI(`pawprints-arcade.jv.ax`) || HostSNI(`www.pawprints-arcade.jv.ax`) || HostSNI(`hundred-hues.jv.ax`) || HostSNI(`www.hundred-hues.jv.ax`) || HostSNI(`hh.jv.ax`)'';
         tls.passthrough = true;
         service = "apps-nixos-btw";
       };

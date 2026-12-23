@@ -1,8 +1,7 @@
 { config, ... }:
 
 {
-  age.secrets.authentik-docker-redis-password.file =
-    ../../../secrets/authentik-nixos-btw/authentik-docker-redis-password.age;
+  age.secrets.authentik-docker-redis-password.file = ../../../secrets/authentik-nixos-btw/authentik-docker-redis-password.age;
 
   services.redis.servers."" = {
     enable = true;

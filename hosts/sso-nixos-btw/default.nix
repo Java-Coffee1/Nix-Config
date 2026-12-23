@@ -6,9 +6,9 @@
     ../../modules/default.nix
     ./hardware-configuration.nix
 
-    ./modules/postgress.nix
-    ./modules/redis.nix
-    ./modules/authentik.nix
+    # ./modules/postgress.nix
+    # ./modules/redis.nix
+    # ./modules/authentik.nix
   ];
   ########################
   ## Boot
@@ -104,4 +104,3 @@
 #   - set the authentik Postgres role's password and hand it ownership of
 #     authentik_db (see the comment in modules/authentik.nix).
 #   - populate the agenix secrets (see modules/authentik.nix).
-

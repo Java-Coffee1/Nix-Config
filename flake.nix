@@ -154,8 +154,8 @@
             "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
           ];
         };
-        authentik-nixos-btw = mkHost {
-          name = "authentik-nixos-btw";
+        sso-nixos-btw = mkHost {
+          name = "sso-nixos-btw";
           modules = [
             inputs.hjem.nixosModules.default
             ./home/javi/home.nix

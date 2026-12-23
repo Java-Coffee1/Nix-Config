@@ -15,10 +15,10 @@
 # default.nix for getting this host installed in the first place):
 #   sudo -u postgres psql -c "ALTER ROLE authentik WITH PASSWORD '...';"
 #   sudo -u postgres psql -c "ALTER DATABASE authentik_db OWNER TO authentik;"
-#   agenix -e secrets/authentik-nixos-btw/authentik-docker-secret-key.age        # any long random string
-#   agenix -e secrets/authentik-nixos-btw/authentik-docker-postgres-password.age # SAME password as the ALTER ROLE above
-#   agenix -e secrets/authentik-nixos-btw/authentik-docker-redis-password.age    # any long random string
-#   agenix -e secrets/authentik-nixos-btw/msmtpd-smtp-password.age               # one line: SMTP_PASSWORD=<noreply@javamurray.com's real mailbox password>
+#   agenix -e secrets/sso-nixos-btw/authentik-docker-secret-key.age        # any long random string
+#   agenix -e secrets/sso-nixos-btw/authentik-docker-postgres-password.age # SAME password as the ALTER ROLE above
+#   agenix -e secrets/sso-nixos-btw/authentik-docker-redis-password.age    # any long random string
+#   agenix -e secrets/sso-nixos-btw/msmtpd-smtp-password.age               # one line: SMTP_PASSWORD=<noreply@javamurray.com's real mailbox password>
 { config, pkgs, ... }:
 
 let
@@ -49,9 +49,6 @@ let
     AUTHENTIK_ERROR_REPORTING__ENABLED = "true";
   };
 
-  # Authentik supports loading any config value from a file via a
-  # `file:///path` value on the *same* env var - no separate _FILE-suffixed
-  # name (that's a different project's convention, e.g. Authelia's).
   commonSecretEnv = {
     AUTHENTIK_SECRET_KEY = "file://${config.age.secrets.authentik-docker-secret-key.path}";
     AUTHENTIK_POSTGRESQL__PASSWORD = "file://${config.age.secrets.authentik-docker-postgres-password.path}";
@@ -63,19 +60,13 @@ in
 {
   age.secrets = {
     authentik-docker-secret-key.file = ../../../secrets/authentik-nixos-btw/authentik-docker-secret-key.age;
-    authentik-docker-postgres-password.file =
-      ../../../secrets/authentik-nixos-btw/authentik-docker-postgres-password.age;
+    authentik-docker-postgres-password.file = ../../../secrets/authentik-nixos-btw/authentik-docker-postgres-password.age;
     msmtpd-smtp-password.file = ../../../secrets/authentik-nixos-btw/msmtpd-smtp-password.age;
   };
 
   virtualisation.docker.enable = true;
   virtualisation.oci-containers.backend = "docker";
 
-  # A user-defined bridge, not the default one: containers on it get
-  # name-based DNS (authentik_server/worker reach msmtpd by name below), and
-  # it's a fixed, predictable subnet/gateway/interface name instead of
-  # whatever Docker happens to auto-assign - postgress.nix and redis.nix key
-  # their firewall rules off dockerNetBridgeIfName/dockerNetGateway above.
   systemd.services.docker-network-authentik = {
     description = "Create the ${dockerNet} docker network";
     after = [ "docker.service" ];
@@ -119,19 +110,10 @@ in
     volumes = [
       "${dataDir}:/data"
       "${templatesDir}:/templates"
-      # Gives the worker root-equivalent control of the host's Docker
-      # daemon, used only for authentik's "Docker Service Connection"
-      # outpost feature. Left out on purpose - uncomment only if you
-      # actually use that feature:
-      # "/var/run/docker.sock:/var/run/docker.sock"
     ];
     extraOptions = commonExtraOptions;
   };
 
-  # https://github.com/crazy-max/docker-msmtpd - the same "dumb local relay"
-  # role as modules/lab/email-relay.nix's postfix on homelab, just containerized
-  # to match how this host runs everything else. Listens on 2500, does the
-  # real authenticated TLS hop to Stalwart (mail.jv.ax) itself.
   virtualisation.oci-containers.containers.msmtpd = {
     image = "crazymax/msmtpd:latest";
     pull = "always";

@@ -9,7 +9,7 @@ in
   age.secrets.crafty-oidc-secret.file = ../../../secrets/game-nixos-btw/crafty-oidc-secret.age;
   users.users.crafty.uid = uids.crafty;
   users.groups.crafty.gid = uids.crafty;
-  
+
   services.crafty-controller = {
     enable = true;
     settings.trusted_proxies = [ "127.0.0.1" ];
