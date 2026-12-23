@@ -24,16 +24,20 @@
       host authentik_db authentik 172.30.0.0/24 md5
     '';
 
-    # Creates the role and empty database, but NOT the password or
-    # ownership - NixOS deliberately has no way to declare a plaintext (or
-    # even hashed) password here without it ending up in the Nix store. One
-    # time, after first boot:
-    #   sudo -u postgres psql -c "ALTER ROLE authentik WITH PASSWORD '...';"
-    #   sudo -u postgres psql -c "ALTER DATABASE authentik_db OWNER TO authentik;"
-    # then put that same password in
-    # secrets/authentik-nixos-btw/authentik-docker-postgres-password.age.
+    # Ownership of authentik_db is granted declaratively via
+    # ensureDBOwnership below. The password itself still can't be declared
+    # here without ending up in the Nix store - run
+    # lazy-scripts/sso-nixos-btw-secrets-setup.sh once, after first boot, to
+    # encrypt it into
+    # secrets/sso-nixos-btw/authentik-docker-postgres-password.age, then run
+    # the ALTER ROLE command it prints out on the host itself.
     ensureDatabases = [ "authentik_db" ];
-    ensureUsers = [ { name = "authentik"; } ];
+    ensureUsers = [
+      {
+        name = "authentik";
+        ensureDBOwnership = true;
+      }
+    ];
   };
 
   # Postgres listening on the bridge gateway still needs the nixos firewall

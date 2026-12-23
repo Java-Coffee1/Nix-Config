@@ -90,9 +90,9 @@
 # nas-nixos-btw (see the bottom of hosts/nas-nixos-btw/default.nix):
 #
 #   nix-shell -p git --run "git clone https://github.com/Java-Coffee1/Nix-Config.git /root/Nix-Config"
-#   nixos-generate-config --root /mnt --show-hardware-config > /root/Nix-Config/hosts/authentik-nixos-btw/hardware-configuration.nix
-#   git -C /root/Nix-Config add hosts/authentik-nixos-btw/hardware-configuration.nix
-#   nixos-install --no-root-passwd --flake /root/Nix-Config#authentik-nixos-btw
+#   nixos-generate-config --root /mnt --show-hardware-config > /root/Nix-Config/hosts/sso-nixos-btw/hardware-configuration.nix
+#   git -C /root/Nix-Config add hosts/sso-nixos-btw/hardware-configuration.nix
+#   nixos-install --no-root-passwd --flake /root/Nix-Config#sso-nixos-btw
 #   nixos-enter --root /mnt -c "passwd javi"
 #   reboot
 #
@@ -101,6 +101,8 @@
 #     /etc/ssh/ssh_host_ed25519_key.pub on the host) and add it to
 #     secrets/agenix-rules.nix in place of the "javi only, no host key yet"
 #     placeholder, then re-key the secrets below with `agenix -r`.
-#   - set the authentik Postgres role's password and hand it ownership of
-#     authentik_db (see the comment in modules/authentik.nix).
-#   - populate the agenix secrets (see modules/authentik.nix).
+#   - run lazy-scripts/sso-nixos-btw-secrets-setup.sh, which populates the
+#     agenix secrets (see modules/authentik.nix) and prints an ALTER ROLE
+#     command to run on the host itself to set the Postgres password.
+#     Database ownership doesn't need a manual step - it's declarative
+#     (ensureDBOwnership in modules/postgress.nix).

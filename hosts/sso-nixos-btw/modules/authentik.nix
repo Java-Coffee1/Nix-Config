@@ -12,13 +12,11 @@
 # separate, deliberate cutover step once this is confirmed working.
 #
 # One-time setup, after first boot (see the install comment at the bottom of
-# default.nix for getting this host installed in the first place):
-#   sudo -u postgres psql -c "ALTER ROLE authentik WITH PASSWORD '...';"
-#   sudo -u postgres psql -c "ALTER DATABASE authentik_db OWNER TO authentik;"
-#   agenix -e secrets/sso-nixos-btw/authentik-docker-secret-key.age        # any long random string
-#   agenix -e secrets/sso-nixos-btw/authentik-docker-postgres-password.age # SAME password as the ALTER ROLE above
-#   agenix -e secrets/sso-nixos-btw/authentik-docker-redis-password.age    # any long random string
-#   agenix -e secrets/sso-nixos-btw/msmtpd-smtp-password.age               # one line: SMTP_PASSWORD=<noreply@javamurray.com's real mailbox password>
+# default.nix for getting this host installed in the first place): run
+# lazy-scripts/sso-nixos-btw-secrets-setup.sh to encrypt the four secrets
+# below via agenix, then run the ALTER ROLE command it prints out on the
+# host itself. (Database ownership doesn't need a manual step - it's
+# declarative, see ensureDBOwnership in modules/postgress.nix.)
 { config, pkgs, ... }:
 
 let
@@ -59,9 +57,9 @@ let
 in
 {
   age.secrets = {
-    authentik-docker-secret-key.file = ../../../secrets/authentik-nixos-btw/authentik-docker-secret-key.age;
-    authentik-docker-postgres-password.file = ../../../secrets/authentik-nixos-btw/authentik-docker-postgres-password.age;
-    msmtpd-smtp-password.file = ../../../secrets/authentik-nixos-btw/msmtpd-smtp-password.age;
+    authentik-docker-secret-key.file = ../../../secrets/sso-nixos-btw/authentik-docker-secret-key.age;
+    authentik-docker-postgres-password.file = ../../../secrets/sso-nixos-btw/authentik-docker-postgres-password.age;
+    msmtpd-smtp-password.file = ../../../secrets/sso-nixos-btw/msmtpd-smtp-password.age;
   };
 
   virtualisation.docker.enable = true;
