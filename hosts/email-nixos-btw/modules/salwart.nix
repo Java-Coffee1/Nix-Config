@@ -5,7 +5,7 @@ let
   dataLog = "/homelab/stalwart/logs";
 in
 {
-  age.secrets.stalwart-env.file = ../../secrets/email-nixos-btw/stalwart-env.age;
+  age.secrets.stalwart-env.file = ../../../secrets/email-nixos-btw/stalwart-env.age;
 
   virtualisation.oci-containers.backend = "docker";
   virtualisation.oci-containers.containers.stalwart = {

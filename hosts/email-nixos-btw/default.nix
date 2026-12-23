@@ -7,8 +7,8 @@
     ../../modules/default.nix
     ../../modules/apps/git.nix
 
-    ../../modules/email/salwart.nix
-    ../../modules/email/postgress.nix
+    modules/salwart.nix
+    modules/postgress.nix
 
     ../../lazy-scripts/email/default.nix
   ];

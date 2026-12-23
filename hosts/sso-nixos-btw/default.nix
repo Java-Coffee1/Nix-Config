@@ -77,8 +77,6 @@
 #     /etc/ssh/ssh_host_ed25519_key.pub on the host) and add it to
 #     secrets/agenix-rules.nix in place of the "javi only, no host key yet"
 #     placeholder, then re-key the secrets below with `agenix -r`.
-#   - run lazy-scripts/sso-nixos-btw-secrets-setup.sh, which populates the
-#     agenix secrets (see modules/authentik.nix) and prints an ALTER ROLE
-#     command to run on the host itself to set the Postgres password.
-#     Database ownership doesn't need a manual step - it's declarative
-#     (ensureDBOwnership in modules/postgress.nix).
+#   - populate the agenix secrets (see modules/authentik.nix), then set the
+#     authentik Postgres role's password and hand it ownership of
+#     authentik_db by hand (see the comment in modules/authentik.nix).

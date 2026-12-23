@@ -1,22 +1,3 @@
-# Dedicated host for Authentik, running the upstream images directly via
-# Docker (ghcr.io/goauthentik/server) instead of the authentik-nix flake
-# module used by modules/lab/authentik.nix on homelab-nixos-btw. Postgres and
-# Redis are still native NixOS services (modules/postgress.nix,
-# modules/redis.nix), same as every other app in this repo - just reached
-# over a docker bridge instead of a unix socket, since the container
-# boundary rules out peer auth.
-#
-# Not wired into homelab's Traefik yet - that means repointing
-# modules/lab/traefik-config's authentik service at this host's IP
-# (10.10.1.106:9000) and retiring modules/lab/authentik.nix, which is a
-# separate, deliberate cutover step once this is confirmed working.
-#
-# One-time setup, after first boot (see the install comment at the bottom of
-# default.nix for getting this host installed in the first place): run
-# lazy-scripts/sso-nixos-btw-secrets-setup.sh to encrypt the four secrets
-# below via agenix, then run the ALTER ROLE command it prints out on the
-# host itself. (Database ownership doesn't need a manual step - it's
-# declarative, see ensureDBOwnership in modules/postgress.nix.)
 { config, pkgs, ... }:
 
 let
@@ -36,9 +17,6 @@ let
     AUTHENTIK_POSTGRESQL__PORT = "5432";
     AUTHENTIK_POSTGRESQL__NAME = "authentik_db";
     AUTHENTIK_POSTGRESQL__USER = "authentik";
-
-    # Local, unauthenticated-on-this-leg relay sidecar (msmtpd container,
-    # below) - it does the real authenticated TLS hop to mail.jv.ax.
     AUTHENTIK_EMAIL__HOST = "msmtpd";
     AUTHENTIK_EMAIL__PORT = "2500";
     AUTHENTIK_EMAIL__FROM = "noreply@javamurray.com";
@@ -46,12 +24,11 @@ let
     AUTHENTIK_LOG_LEVEL = "info";
     AUTHENTIK_ERROR_REPORTING__ENABLED = "true";
   };
-
-  commonSecretEnv = {
-    AUTHENTIK_SECRET_KEY = "file://${config.age.secrets.authentik-docker-secret-key.path}";
-    AUTHENTIK_POSTGRESQL__PASSWORD = "file://${config.age.secrets.authentik-docker-postgres-password.path}";
-    AUTHENTIK_REDIS__PASSWORD = "file://${config.age.secrets.authentik-docker-redis-password.path}";
-  };
+  commonSecretEnvFiles = [
+    config.age.secrets.authentik-docker-secret-key.path
+    config.age.secrets.authentik-docker-postgres-password.path
+    config.age.secrets.authentik-docker-redis-password.path
+  ];
 
   commonExtraOptions = [ "--network=${dockerNet}" ];
 in
@@ -88,23 +65,23 @@ in
     image = "ghcr.io/goauthentik/server:2026.11";
     pull = "always";
     cmd = [ "server" ];
-    environment = commonEnv // commonSecretEnv;
+    environment = commonEnv;
+    environmentFiles = commonSecretEnvFiles;
     volumes = [
       "${dataDir}:/data"
       "${templatesDir}:/templates"
     ];
-    # LAN-reachable on purpose, not loopback-only: once cut over, homelab's
-    # Traefik (10.10.1.170) needs to reach this over the LAN, not just this
-    # host's own loopback.
     ports = [ "9000:9000" ];
     extraOptions = commonExtraOptions;
   };
+  networking.firewall.allowedTCPPorts = [ 9000 ];
 
   virtualisation.oci-containers.containers.authentik_worker = {
     image = "ghcr.io/goauthentik/server:2026.11";
     pull = "always";
     cmd = [ "worker" ];
-    environment = commonEnv // commonSecretEnv;
+    environment = commonEnv;
+    environmentFiles = commonSecretEnvFiles;
     volumes = [
       "${dataDir}:/data"
       "${templatesDir}:/templates"
@@ -160,13 +137,13 @@ in
 
   systemd.tmpfiles.settings."00-authentik-docker" = {
     "${dataDir}".d = {
-      user = "root";
-      group = "root";
+      user = "1000";
+      group = "1000";
       mode = "750";
     };
     "${templatesDir}".d = {
-      user = "root";
-      group = "root";
+      user = "1000";
+      group = "1000";
       mode = "750";
     };
   };

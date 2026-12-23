@@ -20,4 +20,11 @@
   };
 
   networking.firewall.interfaces."br-authentik".allowedTCPPorts = [ 6379 ];
+
+  # Same reason as postgresql in modules/postgress.nix: 172.30.0.1 doesn't
+  # exist until the authentik-net docker bridge is created.
+  systemd.services.redis = {
+    after = [ "docker-network-authentik.service" ];
+    requires = [ "docker-network-authentik.service" ];
+  };
 }
