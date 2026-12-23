@@ -8,6 +8,8 @@
 # From the NixOS ISO (WIPES the disk):
 #   sudo bash install.sh <host> <disk>
 #   sudo bash install.sh linux-iso-btw /dev/sda
+# the host ssh key as well 
+# cat /etc/ssh/ssh_host_ed25519_key.pub
 set -euo pipefail
 
 HOST="${1:-fw-nixos-btw}"

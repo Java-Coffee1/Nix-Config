@@ -64,10 +64,6 @@
       url = "git+ssh://git@git.uninsane.org/java/phonecam.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    translink-map = {
-      url = "git+ssh://git@git.uninsane.org/java/translink-map.git";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     crafty = {
       url = "git+ssh://git@git.uninsane.org/java/crafty-4.git?ref=refs/tags/v4.11.1-oidc.3";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -631,7 +631,6 @@
         "noctalia": "noctalia",
         "pawprints-arcade": "pawprints-arcade",
         "phonecam": "phonecam",
-        "translink-map": "translink-map",
         "treefmt-nix": "treefmt-nix_4",
         "wallpapers": "wallpapers"
       }
@@ -663,26 +662,6 @@
       "original": {
         "id": "systems",
         "type": "indirect"
-      }
-    },
-    "translink-map": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797912445,
-        "narHash": "sha256-0WzVXQQtBcpjFjhQdTAFi9oxneYc2o5TPrjs8yFP9kk=",
-        "ref": "refs/heads/main",
-        "rev": "4ac57ed3adf9d3d09dbd8f726b125840fc8a012e",
-        "revCount": 21,
-        "type": "git",
-        "url": "ssh://git@git.uninsane.org/java/translink-map.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "ssh://git@git.uninsane.org/java/translink-map.git"
       }
     },
     "treefmt-nix": {

@@ -4,6 +4,14 @@
 
   services.traefik.dynamicConfigOptions.tcp = {
     routers = {
+      apps-nixos-btw = {
+        entryPoints = [ "https-web" ];
+        # '' string so the \. in the regex stays a literal backslash
+        rule = ''HostSNI(`a.jv.ax`) || HostSNIRegexp(`^[^.]+\.a\.jv\.ax$`) || HostSNI(`translink.jv.ax`)'';
+        tls.passthrough = true;
+        service = "apps-nixos-btw";
+      };
+
       crafty-fmboysmc = {
         entryPoints = [ "minecraft" ];
         rule = "HostSNI(`*`)";
@@ -25,9 +33,15 @@
     };
 
     services = {
+      apps-nixos-btw.loadBalancer = {
+        servers = [ { address = "10.10.1.190:443"; } ];
+        serversTransport = "apps-nixos-btw";
+      };
       crafty-fmboysmc.loadBalancer.servers = [ { address = "tasks.crafty:25565"; } ];
       jv-java.loadBalancer.servers = [ { address = "10.10.1.160:443"; } ];
       # salwart.loadBalancer.servers = [ { address = "23.130.212.203:443"; } ];
     };
+
+    serversTransports.apps-nixos-btw.proxyProtocol.version = 2;
   };
 }

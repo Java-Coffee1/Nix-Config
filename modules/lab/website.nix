@@ -4,7 +4,6 @@
   imports = [
     "${inputs.pawprints-arcade}"
     inputs.media-tools.nixosModules.default
-    inputs.translink-map.nixosModules.default
   ];
   services.pawprints-arcade.dataDir = "/homelab/hundred-hues";
   services.pawprints-arcade.admins = [ "javi" ];
@@ -33,12 +32,7 @@
     backgroundRemoval.enable = true;
   };
 
-  age.secrets.translink-api-key.file = ../../secrets/homelab-nixos-btw/translink-api-key.age;
-  services.translink-map = {
-    enable = true;
-    port = 8096;
-    apiKeyFile = config.age.secrets.translink-api-key.path;
-  };
+  age.secrets.tomtom-api-key.file = ../../secrets/homelab-nixos-btw/tomtom-api-key.age;
 
   systemd.tmpfiles.rules = [
     "L+ /homelab/javamurray - - - - ${inputs.javamurraywebsite}"
@@ -147,9 +141,14 @@
     http.routers.translink-map = {
       rule = "Host(`translink.jv.ax`)";
       entryPoints = [ "https-web" ];
-      service = "translink-map";
+      middlewares = [ "translink-moved" ];
+      service = "noop@internal";
       tls.certResolver = "letsencrypt";
     };
-    http.services.translink-map.loadBalancer.servers = [ { url = "http://127.0.0.1:8096"; } ];
+    http.middlewares.translink-moved.redirectRegex = {
+      regex = "^https://[^/]+/(.*)";
+      replacement = "https://translink.a.jv.ax/\${1}";
+      permanent = true;
+    };
   };
 }
