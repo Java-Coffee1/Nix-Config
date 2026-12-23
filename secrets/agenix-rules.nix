@@ -22,10 +22,12 @@ let
   hostkey-email = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEnFlJw+NyDbXdS3EyrZujhPJ5dPy8rIFwQFhizFns4g root@nixos";
   ###################################
   ## game-nixos-btw ssh host key
-  ## (from ~/.ssh/known_hosts for 10.10.1.200 - re-verify with
-  ## `ssh-keyscan 10.10.1.200` if this host was reinstalled recently)
   ###################################
   hostkey-game = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJCuyy0ifykUy5AGGN37Qb82kJL3CQ88d8pKGqNAfvDR root@pterodactyl-nixos-btw";
+  ###################################
+  ## sso-nixos-btw ssh host key
+  ##################################
+  hostkey-sso = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBN7ogr3pz/dRGcAhhQi60UQD/PiZNIpQWb+tb57ssvh root@sso-nixos-btw";
 in
 {
   ###################################
@@ -213,15 +215,22 @@ in
 
   ###################################
   ## sso-nixos-btw
-  ## Not installed yet, so there's no real host key to add here - these can
-  ## be encrypted/edited now, but this host can't actually decrypt them
-  ## until you ssh-keyscan it post-install and add its key, then `agenix -r`.
-  ## See the install comment at the bottom of
-  ## hosts/sso-nixos-btw/default.nix.
   ###################################
-  "sso-nixos-btw/authentik-docker-secret-key.age".publicKeys = [ javi ];
-  "sso-nixos-btw/authentik-docker-postgres-password.age".publicKeys = [ javi ];
-  "sso-nixos-btw/authentik-docker-redis-password.age".publicKeys = [ javi ];
-  "sso-nixos-btw/msmtpd-smtp-password.age".publicKeys = [ javi ];
+  "sso-nixos-btw/authentik-docker-secret-key.age".publicKeys = [
+    javi
+    hostkey-sso
+  ];
+  "sso-nixos-btw/authentik-docker-postgres-password.age".publicKeys = [
+    javi
+    hostkey-sso
+  ];
+  "sso-nixos-btw/authentik-docker-redis-password.age".publicKeys = [
+    javi
+    hostkey-sso
+  ];
+  "sso-nixos-btw/msmtpd-smtp-password.age".publicKeys = [
+    hostkey-sso
+    javi
+  ];
 
 }

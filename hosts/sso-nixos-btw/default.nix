@@ -6,9 +6,9 @@
     ../../modules/default.nix
     ./hardware-configuration.nix
 
-    # ./modules/postgress.nix
-    # ./modules/redis.nix
-    # ./modules/authentik.nix
+    ./modules/postgress.nix
+    ./modules/redis.nix
+    ./modules/authentik.nix
   ];
   ########################
   ## Boot

@@ -61,7 +61,7 @@
       email "email-nixos-btw:23.130.212.203:22"
       nas "nas-nixos-btw:10.10.1.101:22"
       game "game-nixos-btw:10.10.1.200:22"
-      auth "sso-nixos-btw:10.10.1.106:22"
+      sso "sso-nixos-btw:10.10.1.150:22"
     )
 
     function _nix_host() {
