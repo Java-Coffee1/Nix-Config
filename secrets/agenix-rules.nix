@@ -164,6 +164,10 @@ in
     javi
     hostkey-homelab
   ];
+  "homelab-nixos-btw/outline-backup-discord-webhook.age".publicKeys = [
+    javi
+    hostkey-homelab
+  ];
   "homelab-nixos-btw/gitlab-env.age".publicKeys = [
     javi
     hostkey-homelab

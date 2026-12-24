@@ -57,7 +57,7 @@
 
   ];
   fileSystems."/homelab/nfs/data-dumpster" = {
-    device = "10.10.10.101:/mnt/DataDumpster/data-dumpster";
+    device = "10.10.1.101:/mnt/DataDumpster/data-dumpster";
     fsType = "nfs";
     options = [ "defaults" ];
   };

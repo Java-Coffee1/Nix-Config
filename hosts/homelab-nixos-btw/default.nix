@@ -76,6 +76,7 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGQ+MKzP6XyJfJ/UX/lLkgxuVdF/lBZw2Pynhyn8pBnP ipadsshkey"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxWxbeAk3VSguxZl9MzZ93ztk3SgwlRKs94TzE6Cjzm iPhonekey"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIElY4QTsKg18kZYzdFT/oRMPYNkVb4f1gZ2126/1ht1h stalwart-backup@email-nixos-btw"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBN7ogr3pz/dRGcAhhQi60UQD/PiZNIpQWb+tb57ssvh root@sso-nixos-btw" ##backup-for sso server
   ];
 
   users.users.traefik.extraGroups = [ "homelab-admin" ];
