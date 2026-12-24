@@ -42,14 +42,13 @@
   };
   services.traefik.dynamicConfigOptions = {
     http = {
-      routers.authentik = {
-        rule = "Host(`auth.javamurray.com`)";
+      routers.authentik-new = {
+        rule = "Host(`auth2.javamurray.com`)";
         entryPoints = [ "https-web" ];
-        service = "authentik";
+        service = "authentik-new";
         tls.certResolver = "letsencrypt";
       };
-
-      services.authentik.loadBalancer.servers = [ { url = "http://127.0.0.1:9000"; } ];
+      services.authentik-new.loadBalancer.servers = [ { url = "http://127.0.0.1:9000"; } ];
     };
   };
   fileSystems."/var/lib/private/authentik" = {

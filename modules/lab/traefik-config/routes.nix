@@ -24,10 +24,10 @@ let
 in
 {
   services.traefik.dynamicConfigOptions = lib.mkMerge [
-    # (mkApp "authentik" {
-    #   host = "auth.javamurray.com";
-    #   url = "http://10.10.1.150:9000";
-    # })
+    (mkApp "authentik" {
+      host = "auth.javamurray.com";
+      url = "http://10.10.1.150:9000";
+    })
     (mkApp "authentik-redirect" {
       host = "authentik.javamurray.com";
       url = "http://127.0.0.1"; # noop, the redirect middleware answers
@@ -36,7 +36,7 @@ in
     {
       http.middlewares.redirect-to-new.redirectRegex = {
         regex = "^https?://authentik\\.javamurray\\.com/(.*)";
-        replacement = "https://auth.javamurray.com/\${1}";
+        replacement = "https://auth-old.javamurray.com/\${1}";
         permanent = true;
       };
     }

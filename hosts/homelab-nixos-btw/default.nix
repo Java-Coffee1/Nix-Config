@@ -22,7 +22,7 @@
     ../../modules/lab/immich.nix
     ../../modules/lab/virtualization/dumdo.nix
     ../../modules/lab/email-relay.nix
-    ../../modules/lab/granfana.nix
+    # ../../modules/lab/granfana.nix
     ../../modules/lab/navidrome.nix
     ../../modules/lab/gitea.nix
     ../../modules/lab/phonecam.nix

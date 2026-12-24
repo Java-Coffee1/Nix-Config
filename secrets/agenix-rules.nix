@@ -232,5 +232,9 @@ in
     hostkey-sso
     javi
   ];
+  "sso-nixos-btw/authentik-backup-discord-webhook.age".publicKeys = [
+    javi
+    hostkey-sso
+  ];
 
 }

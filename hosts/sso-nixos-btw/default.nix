@@ -9,6 +9,8 @@
     ./modules/postgress.nix
     ./modules/redis.nix
     ./modules/authentik.nix
+
+    ../../lazy-scripts/sso/default.nix
   ];
   ########################
   ## Boot
