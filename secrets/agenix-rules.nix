@@ -248,6 +248,10 @@ in
     javi
     hostkey-frame
   ];
+  "frame-nixos-btw/tanya-api-key.age".publicKeys = [
+    javi
+    hostkey-frame
+  ];
   "frame-nixos-btw/wifi-psk.age".publicKeys = [
     javi
     hostkey-frame
