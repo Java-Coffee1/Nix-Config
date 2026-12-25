@@ -197,6 +197,7 @@
           name = "frame-nixos-btw";
           modules = [
             inputs.hjem.nixosModules.default
+            inputs.nixos-hardware.nixosModules.microsoft-surface-pro-intel
             ./home/javi/home.nix
           ];
         };
