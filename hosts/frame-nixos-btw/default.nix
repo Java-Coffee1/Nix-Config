@@ -13,10 +13,11 @@
   ########################
   ## Boot
   ########################
-  # Assumes UEFI. If the real hardware is BIOS-only, switch to the
-  # grub.device = "/dev/sda" style used by the other hosts instead.
-  boot.loader.systemd-boot.enable = lib.mkDefault true;
-  boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
+  # install.sh partitions as BIOS/msdos (parted mklabel msdos + `boot on`),
+  # not UEFI/GPT, so this needs grub like the other hosts - systemd-boot
+  # needs a mounted EFI /boot partition that install.sh never creates.
+  boot.loader.grub.enable = lib.mkDefault true;
+  boot.loader.grub.device = lib.mkDefault "/dev/sda";
 
   ########################
   ## Networking
