@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 {
   imports = [
@@ -22,9 +22,37 @@
   ########################
   ## Networking
   ########################
-  # DHCP via NetworkManager - the real NIC name isn't known until this is
-  # installed on actual hardware, so no static interfaces.* block yet.
+  age.secrets.wifi-psk.file = ../../secrets/frame-nixos-btw/wifi-psk.age;
+
   networking.networkmanager.enable = true;
+  networking.networkmanager.ensureProfiles = {
+    environmentFiles = [ config.age.secrets.wifi-psk.path ];
+
+    profiles.Sammy = {
+      connection = {
+        id = "Sammy";
+        type = "wifi";
+        interface-name = "wlp0s20f3";
+        autoconnect = "true";
+      };
+      wifi = {
+        mode = "infrastructure";
+        ssid = "Sammy";
+      };
+      wifi-security = {
+        key-mgmt = "wpa-psk";
+        psk = "$WIFI_PASSWORD";
+      };
+      ipv4 = {
+        method = "manual";
+        address1 = "10.25.25.50/24,10.25.25.1";
+        dns = "10.1.2.10;1.1.1.1;8.8.8.8;";
+      };
+      ipv6 = {
+        method = "disabled";
+      };
+    };
+  };
 
   ############################################
   ## Users & Security

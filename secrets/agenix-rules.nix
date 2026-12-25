@@ -28,6 +28,10 @@ let
   ## sso-nixos-btw ssh host key
   ##################################
   hostkey-sso = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBN7ogr3pz/dRGcAhhQi60UQD/PiZNIpQWb+tb57ssvh root@sso-nixos-btw";
+  ###################################
+  ## frame-nixos-btw ssh host key
+  ###################################
+  hostkey-frame = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMyy5d2BEM4D9jJGuXk0/HjkZ7phivtf4nMpJ+U/sJ0+ root@frame-nixos-btw";
 in
 {
   ###################################
@@ -240,10 +244,13 @@ in
   ###################################
   ## frame-nixos-btw
   ###################################
-  # hostkey-frame isn't known yet - this host hasn't been installed on
-  # real hardware. Once it has, grab /etc/ssh/ssh_host_ed25519_key.pub
-  # from it, add it as a hostkey-frame variable above, list it below,
-  # then run `agenix -r` to rekey with the real host added.
-  "frame-nixos-btw/immichframe-api-key.age".publicKeys = [ javi ];
+  "frame-nixos-btw/immichframe-api-key.age".publicKeys = [
+    javi
+    hostkey-frame
+  ];
+  "frame-nixos-btw/wifi-psk.age".publicKeys = [
+    javi
+    hostkey-frame
+  ];
 
 }
