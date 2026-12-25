@@ -17,8 +17,12 @@ let
     AUTHENTIK_POSTGRESQL__PORT = "5432";
     AUTHENTIK_POSTGRESQL__NAME = "authentik_db";
     AUTHENTIK_POSTGRESQL__USER = "authentik";
-    AUTHENTIK_EMAIL__HOST = "msmtpd";
-    AUTHENTIK_EMAIL__PORT = "2500";
+    # The homelab box already runs a relay (modules/lab/email-relay.nix) that
+    # handles TLS/auth to mail.jv.ax and has this host (10.10.1.150)
+    # pre-whitelisted in mynetworks -- same relay Outline sends through.
+    # Simpler than fighting msmtpd's own TLS config for a second time.
+    AUTHENTIK_EMAIL__HOST = "10.10.1.170";
+    AUTHENTIK_EMAIL__PORT = "2525";
     AUTHENTIK_EMAIL__FROM = "noreply@javamurray.com";
 
     AUTHENTIK_LOG_LEVEL = "info";
@@ -36,7 +40,6 @@ in
   age.secrets = {
     authentik-docker-secret-key.file = ../../../secrets/sso-nixos-btw/authentik-docker-secret-key.age;
     authentik-docker-postgres-password.file = ../../../secrets/sso-nixos-btw/authentik-docker-postgres-password.age;
-    msmtpd-smtp-password.file = ../../../secrets/sso-nixos-btw/msmtpd-smtp-password.age;
   };
 
   virtualisation.docker.enable = true;
@@ -89,23 +92,9 @@ in
     extraOptions = commonExtraOptions;
   };
 
-  virtualisation.oci-containers.containers.msmtpd = {
-    image = "crazymax/msmtpd:latest";
-    pull = "always";
-    environment = {
-      SMTP_HOST = "mail.jv.ax";
-      SMTP_PORT = "465";
-      SMTP_TLS = "true";
-      SMTP_USER = "noreply@javamurray.com";
-    };
-    environmentFiles = [ config.age.secrets.msmtpd-smtp-password.path ];
-    extraOptions = commonExtraOptions;
-  };
-
   systemd.services."docker-authentik_server" = {
     after = [
       "docker-network-authentik.service"
-      "docker-msmtpd.service"
       "postgresql.service"
       "redis.service"
     ];
@@ -119,7 +108,6 @@ in
   systemd.services."docker-authentik_worker" = {
     after = [
       "docker-network-authentik.service"
-      "docker-msmtpd.service"
       "postgresql.service"
       "redis.service"
     ];
@@ -128,11 +116,6 @@ in
       "postgresql.service"
       "redis.service"
     ];
-  };
-
-  systemd.services."docker-msmtpd" = {
-    after = [ "docker-network-authentik.service" ];
-    requires = [ "docker-network-authentik.service" ];
   };
 
   systemd.tmpfiles.settings."00-authentik-docker" = {

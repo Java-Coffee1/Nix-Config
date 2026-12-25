@@ -232,13 +232,18 @@ in
     javi
     hostkey-sso
   ];
-  "sso-nixos-btw/msmtpd-smtp-password.age".publicKeys = [
-    hostkey-sso
-    javi
-  ];
   "sso-nixos-btw/authentik-backup-discord-webhook.age".publicKeys = [
     javi
     hostkey-sso
   ];
+
+  ###################################
+  ## frame-nixos-btw
+  ###################################
+  # hostkey-frame isn't known yet - this host hasn't been installed on
+  # real hardware. Once it has, grab /etc/ssh/ssh_host_ed25519_key.pub
+  # from it, add it as a hostkey-frame variable above, list it below,
+  # then run `agenix -r` to rekey with the real host added.
+  "frame-nixos-btw/immichframe-api-key.age".publicKeys = [ javi ];
 
 }

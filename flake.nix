@@ -188,6 +188,14 @@
             ./home/javi/home.nix
           ];
         };
+
+        frame-nixos-btw = mkHost {
+          name = "frame-nixos-btw";
+          modules = [
+            inputs.hjem.nixosModules.default
+            ./home/javi/home.nix
+          ];
+        };
       };
     };
 }
