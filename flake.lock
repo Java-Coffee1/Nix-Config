@@ -49,11 +49,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797253649,
-        "narHash": "sha256-OyrvzWvpQcnpkjfPOkIB5H/p7Uo303wVn76uTjTWvlE=",
+        "lastModified": 1797858061,
+        "narHash": "sha256-WQ+pwkcUInhBW33AMmq15uCxGnYKNOu5m7NGxGDT7wM=",
         "owner": "nix-community",
         "repo": "authentik-nix",
-        "rev": "43ecfa7c29318a1ee93250d48551ecee11f065a3",
+        "rev": "2b6fe5d4598d21b75c09b9caf4f6091958685911",
         "type": "github"
       },
       "original": {
@@ -258,11 +258,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797214812,
-        "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
+        "lastModified": 1797908924,
+        "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
         "owner": "feel-co",
         "repo": "hjem",
-        "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
+        "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
         "type": "github"
       },
       "original": {
@@ -354,11 +354,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1797751095,
-        "narHash": "sha256-ypuAp5myUYUJ4Wy4xjd8I08pJOCsB/1vGW3fajX56Y4=",
+        "lastModified": 1797918632,
+        "narHash": "sha256-l2zndiaHobttl0wGB1sCx3O7uvLbTy26fYff8TH4pss=",
         "owner": "kiriwalawren",
         "repo": "nixflix",
-        "rev": "58d79b38235e9b567c3498df828224ed56684b91",
+        "rev": "05aa925f1cd3a9c9002abc188eb7f44d2307fbb9",
         "type": "github"
       },
       "original": {
@@ -372,11 +372,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797081500,
-        "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
+        "lastModified": 1797933450,
+        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
+        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
         "type": "github"
       },
       "original": {
@@ -448,11 +448,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -480,11 +480,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "lastModified": 1797333387,
+        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -493,11 +493,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1797616968,
-        "narHash": "sha256-QR8u5FJ4XVs3j0rjf4Rxvz5QCF3jckwu717IXJZtna8=",
-        "rev": "048a61b1bf7f1d58f3103da0f7f4b2da8e5c261c",
+        "lastModified": 1797892221,
+        "narHash": "sha256-xUqZotkV4NBYjNU878x82/ptmEITZUkX3MWHIJBOuKo=",
+        "rev": "d2459b10f99a84d4807eb2be29a0bb2ff2330323",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16147.048a61b1bf7f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16219.d2459b10f99a/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -512,11 +512,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797738571,
-        "narHash": "sha256-3rsxf9RMT83xoTpGUaNhBeRTQ+pQWPjit889UEHBVxU=",
+        "lastModified": 1798072407,
+        "narHash": "sha256-DGA/a9jHyTB1qAedgil4eMT6clkTAQgRlUFwGGxNM2g=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "1e839fb8884973ca91afc80d9cb0f27478c8b87a",
+        "rev": "4990542c2812b4edc6da6148cc95446eeb444096",
         "type": "github"
       },
       "original": {
@@ -632,7 +632,8 @@
         "pawprints-arcade": "pawprints-arcade",
         "phonecam": "phonecam",
         "treefmt-nix": "treefmt-nix_4",
-        "wallpapers": "wallpapers"
+        "wallpapers": "wallpapers",
+        "yazi-plugins": "yazi-plugins"
       }
     },
     "systems": {
@@ -802,6 +803,22 @@
       "original": {
         "type": "git",
         "url": "ssh://git@github.com/Java-Coffee1/wallpaper.git"
+      }
+    },
+    "yazi-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797658281,
+        "narHash": "sha256-WYRPfkh0KQJ8Syew2OgF5nJtFs2Fa3jtXimrtcK6MjE=",
+        "owner": "yazi-rs",
+        "repo": "plugins",
+        "rev": "67cefda7b8084fccc4ae13a1c0dc8c797aecfd94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yazi-rs",
+        "repo": "plugins",
+        "type": "github"
       }
     }
   },

@@ -6,8 +6,8 @@
     ../../modules/default.nix
     ./hardware-configuration.nix
 
-    modules/immichframe.nix
-    modules/kiosk.nix
+    # modules/immichframe.nix
+    # modules/kiosk.nix
   ];
 
   ########################

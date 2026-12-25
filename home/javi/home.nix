@@ -54,6 +54,7 @@
         ".config/yazi/keymap.toml".source = ./dotfiles/yazi/keymap.toml;
         ".config/yazi/theme.toml".source = ./dotfiles/yazi/theme.toml;
         ".config/yazi/yazi.toml".source = ./dotfiles/yazi/yazi.toml;
+        ".config/yazi/plugins/mount.yazi".source = "${inputs.yazi-plugins}/mount.yazi";
 
         ## Kvantum
         ".config/Kvantum".source = ./dotfiles/kvantum;

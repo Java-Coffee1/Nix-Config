@@ -52,6 +52,7 @@ in
     hugo
     # -- Hyprland integration --
     yazi
+    udiskie # USB auto-mount daemon, started by hyprland.lua
     zsh
     pipewire # audio driver
     wireplumber # audio driver

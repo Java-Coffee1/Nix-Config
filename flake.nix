@@ -28,6 +28,10 @@
       url = "git+ssh://git@github.com/Java-Coffee1/wallpaper.git";
       flake = false;
     };
+    yazi-plugins = {
+      url = "github:yazi-rs/plugins";
+      flake = false;
+    };
     javamurraywebsite = {
       url = "git+ssh://git@github.com/Java-Coffee1/javamurraywebsite.git";
       flake = false;
