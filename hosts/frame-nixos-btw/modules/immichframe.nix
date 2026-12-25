@@ -13,6 +13,14 @@
     mode = "0444";
   };
 
+  # Tanya's Immich account, minted the same way under her own login -
+  # secrets/frame-nixos-btw/tanya-api-key.age currently holds a placeholder;
+  # replace it once the real key exists.
+  age.secrets.tanya-api-key = {
+    file = ../../../secrets/frame-nixos-btw/tanya-api-key.age;
+    mode = "0444";
+  };
+
   # OpenWeatherMap key for the weather widget - sign up for a free key at
   # openweathermap.org/api, then: cd secrets && AGENIX_RULES=./agenix-rules.nix
   # agenix -e frame-nixos-btw/weather-api-key.age. Unlike the Immich key,
@@ -42,6 +50,7 @@
     volumes = [
       "/run/immichframe/Settings.yml:/app/Config/Settings.yml:ro"
       "${config.age.secrets.immichframe-api-key.path}:/run/secrets/immich-api-key:ro"
+      "${config.age.secrets.tanya-api-key.path}:/run/secrets/tanya-api-key:ro"
     ];
     ports = [ "127.0.0.1:8080:8080" ];
   };
@@ -85,6 +94,8 @@
       Accounts:
         - ImmichServerUrl: "https://photos.jv.ax"
           ApiKeyFile: "/run/secrets/immich-api-key"
+        - ImmichServerUrl: "https://photos.jv.ax"
+          ApiKeyFile: "/run/secrets/tanya-api-key"
       SETTINGS_EOF
       chmod 0444 /run/immichframe/Settings.yml
     '';
