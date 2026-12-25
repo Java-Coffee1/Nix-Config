@@ -46,10 +46,12 @@ if [ -n "$DISK" ]; then
     exit 1
   fi
 
-  # /dev/sda -> /dev/sda1, /dev/nvme0n1 -> /dev/nvme0n1p1
-  PART="${DISK}1"
+  # /dev/sda -> /dev/sda1/2, /dev/nvme0n1 -> /dev/nvme0n1p1/p2
+  SUFFIX1="1"
+  SUFFIX2="2"
   if [[ "$DISK" =~ [0-9]$ ]]; then
-    PART="${DISK}p1"
+    SUFFIX1="p1"
+    SUFFIX2="p2"
   fi
 
   # Unmount anything left over from an earlier run
@@ -57,14 +59,37 @@ if [ -n "$DISK" ]; then
     umount -R /mnt
   fi
 
-  parted -s "$DISK" -- mklabel msdos
-  parted -s "$DISK" -- mkpart primary 1MB 100%
-  parted -s "$DISK" -- set 1 boot on
-  udevadm settle
+  if [ -d /sys/firmware/efi ]; then
+    # Installer booted UEFI (e.g. Surface Pro, which has no legacy/CSM boot
+    # at all) - needs a real GPT + ESP, not the BIOS msdos layout below.
+    BOOT_PART="${DISK}${SUFFIX1}"
+    PART="${DISK}${SUFFIX2}"
 
-  mkfs.ext4 -F -L nixos "$PART"
-  udevadm settle
-  mount -t ext4 "$PART" /mnt
+    parted -s "$DISK" -- mklabel gpt
+    parted -s "$DISK" -- mkpart ESP fat32 1MB 512MB
+    parted -s "$DISK" -- set 1 esp on
+    parted -s "$DISK" -- mkpart primary ext4 512MB 100%
+    udevadm settle
+
+    mkfs.fat -F 32 -n boot "$BOOT_PART"
+    mkfs.ext4 -F -L nixos "$PART"
+    udevadm settle
+
+    mount -t ext4 "$PART" /mnt
+    mkdir -p /mnt/boot
+    mount -t vfat "$BOOT_PART" /mnt/boot
+  else
+    PART="${DISK}${SUFFIX1}"
+
+    parted -s "$DISK" -- mklabel msdos
+    parted -s "$DISK" -- mkpart primary 1MB 100%
+    parted -s "$DISK" -- set 1 boot on
+    udevadm settle
+
+    mkfs.ext4 -F -L nixos "$PART"
+    udevadm settle
+    mount -t ext4 "$PART" /mnt
+  fi
 fi
 
 ############################################

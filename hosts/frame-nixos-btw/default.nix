@@ -13,11 +13,11 @@
   ########################
   ## Boot
   ########################
-  # install.sh partitions as BIOS/msdos (parted mklabel msdos + `boot on`),
-  # not UEFI/GPT, so this needs grub like the other hosts - systemd-boot
-  # needs a mounted EFI /boot partition that install.sh never creates.
-  boot.loader.grub.enable = lib.mkDefault true;
-  boot.loader.grub.device = lib.mkDefault "/dev/sda";
+  # Surface Pro firmware is UEFI-only (no CSM/legacy boot on any Surface
+  # model), so this stays on systemd-boot. install.sh now partitions with
+  # a real GPT+ESP when it detects a UEFI installer environment.
+  boot.loader.systemd-boot.enable = lib.mkDefault true;
+  boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
 
   ########################
   ## Networking
