@@ -252,5 +252,9 @@ in
     javi
     hostkey-frame
   ];
+  "frame-nixos-btw/weather-api-key.age".publicKeys = [
+    javi
+    hostkey-frame
+  ];
 
 }
