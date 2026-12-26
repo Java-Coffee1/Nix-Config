@@ -11,9 +11,14 @@ let
       hf-repo = "Calandracas/gpt-oss-120b-Derestricted-GGUF:Q4_K_M";
       load-on-startup = true;
     };
+
+    gemma-uncensored = {
+      hf-repo = "spellbreak/gemma-4-12B-it-uncensored-GGUF:Q4_K_M";
+      load-on-startup = true;
+    };
   };
 
-  models = { inherit (mlModels) qwen-heretic gpt-oss-derestricted; };
+  models = { inherit (mlModels) qwen-heretic gpt-oss-derestricted gemma-uncensored; };
 
   # llama-server has no built-in flag to cap HF model-download speed, so throttle
   # it with trickle (userspace bandwidth shaper) instead - cap at 100 MiB/s to
