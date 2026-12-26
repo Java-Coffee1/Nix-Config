@@ -1,5 +1,4 @@
-{ config, ... }:
-{
+{ config, ... }: {
   # The Immich API key has to be minted by hand in the Immich admin UI
   # (photos.jv.ax -> Account Settings -> API Keys) - agenix just carries
   # the value, it can't create one. secrets/frame-nixos-btw/immichframe-api-key.age

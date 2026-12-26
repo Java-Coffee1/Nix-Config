@@ -66,7 +66,7 @@ in
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStart = "${pkgs.coreutils}/bin/install -d -m 0775 -o qbittorrent -g media ${defaultSavePath}";
+      ExecStart = "${pkgs.coreutils}/bin/install -d -m 0775 ${defaultSavePath}";
     };
   };
 
