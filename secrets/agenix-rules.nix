@@ -180,6 +180,10 @@ in
     javi
     hostkey-homelab
   ];
+  "homelab-nixos-btw/crowdsec-traefik-bouncer.age".publicKeys = [
+    javi
+    hostkey-homelab
+  ];
   "homelab-nixos-btw/yt-dl-password.age".publicKeys = [
     javi
     hostkey-homelab

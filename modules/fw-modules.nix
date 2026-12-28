@@ -23,6 +23,10 @@ in
     ../lazy-scripts/fw/dl-script.nix
     # ../lazy-scripts/fw/mcdns.nix
   ];
+
+  # Matrix client, v2. Not in nixpkgs; packaged by the flake input instead.
+  programs.sable.enable = true;
+
   environment.systemPackages = with pkgs; [
     fwupd
     system-config-printer # GUI for managing CUPS printers

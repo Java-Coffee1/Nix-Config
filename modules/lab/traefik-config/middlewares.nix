@@ -1,5 +1,18 @@
+{ config, ... }:
 {
   services.traefik.dynamicConfigOptions.http.middlewares = {
+    # https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin -
+    # per-route CrowdSec bouncer (unlike crowdsec-firewall-bouncer in
+    # crowdsec.nix, this only blocks requests on routers that list this
+    # middleware, e.g. forgejo). "stream" mode means it polls CrowdSec's
+    # LAPI for the decision list rather than querying it per-request.
+    crowdsec-bouncer.plugin.crowdsec-bouncer = {
+      enabled = true;
+      crowdsecMode = "stream";
+      crowdsecLapiScheme = "http";
+      crowdsecLapiHost = "127.0.0.1:8080";
+      crowdsecLapiKeyFile = config.age.secrets.crowdsec-traefik-bouncer.path;
+    };
     # https://github.com/goauthentik/authentik/issues/2366
     middlewares-authentik.forwardAuth = {
       address = "http://10.10.1.150:9000/outpost.goauthentik.io/auth/traefik";

@@ -108,6 +108,14 @@ in
       url = "http://10.10.1.105:8012";
       middlewares = authentik;
     })
+    (mkApp "forgejo" {
+      host = "git.jv.ax";
+      url = "http://127.0.0.1:3005";
+      middlewares = [
+        "middlewares-rate-limit"
+        "crowdsec-bouncer"
+      ];
+    })
     (mkApp "mc-panel" {
       host = "mc-panel.jv.ax";
       url = "http://10.10.1.200:8090";

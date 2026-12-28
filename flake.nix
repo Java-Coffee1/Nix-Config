@@ -72,6 +72,10 @@
       url = "git+ssh://git@git.uninsane.org/java/crafty-4.git?ref=refs/tags/v4.11.1-oidc.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Sable v2 Matrix client; not in nixpkgs yet, this is a maintained fork
+    # that adds Nix packaging on top of upstream git.sable.moe/SableClient/Sable-next.
+    sable.url = "github:dweee/sable";
   }; # end of inputs
 
   outputs =

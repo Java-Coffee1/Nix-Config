@@ -16,6 +16,7 @@
     # ../../modules/activate-nix.nix
     inputs.noctalia.nixosModules.default
     inputs.nixos-hardware.nixosModules.framework-16-7040-amd
+    inputs.sable.nixosModules.default
   ];
 
   ############################################

@@ -55,7 +55,10 @@
       rule = "Host(`javamurray.com`) || Host(`www.javamurray.com`)";
       entryPoints = [ "https-web" ];
       service = "javamurray";
-      middlewares = [ "redirect-to-www" ];
+      middlewares = [
+        "redirect-to-www"
+        "middlewares-rate-limit"
+      ];
       tls.certResolver = "letsencrypt";
     };
     http.services.javamurray.loadBalancer.servers = [ { url = "http://127.0.0.1:8081"; } ];

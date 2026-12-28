@@ -402,6 +402,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-intel": {
+      "locked": {
+        "lastModified": 1798352416,
+        "narHash": "sha256-e0jogXX42wvpUDI79vi/0GgBs1K/xAJu6daHdp/55ac=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "505a3d0ea1cff0c36bfe65abd7497257969d9071",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "505a3d0ea1cff0c36bfe65abd7497257969d9071",
+        "type": "github"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1795928076,
@@ -503,6 +519,22 @@
         "id": "nixpkgs",
         "ref": "nixos-26.05",
         "type": "indirect"
+      }
+    },
+    "nixpkgs_6": {
+      "locked": {
+        "lastModified": 1798377044,
+        "narHash": "sha256-CuCvM1pJprE5PveW7744GkzdRf/VAKHkhxpvn4P3qCE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "2bb6da1dfadbc4cf8dc81bee5cc53de1241640b8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "2bb6da1dfadbc4cf8dc81bee5cc53de1241640b8",
+        "type": "github"
       }
     },
     "noctalia": {
@@ -631,9 +663,52 @@
         "noctalia": "noctalia",
         "pawprints-arcade": "pawprints-arcade",
         "phonecam": "phonecam",
+        "sable": "sable",
         "treefmt-nix": "treefmt-nix_4",
         "wallpapers": "wallpapers",
         "yazi-plugins": "yazi-plugins"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "sable",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798360360,
+        "narHash": "sha256-o/hgIfdzx63lANwiyxBLifR23vVS6jK6mreNfvka6Fo=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "571aca634c15edf0765a67167a4aa999f04324fe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "571aca634c15edf0765a67167a4aa999f04324fe",
+        "type": "github"
+      }
+    },
+    "sable": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_6",
+        "nixpkgs-intel": "nixpkgs-intel",
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1798382304,
+        "narHash": "sha256-13ZkQjvPp54EPHWpXwwdKA9CwothCG6/b/sF9DYEyLY=",
+        "owner": "dweee",
+        "repo": "sable",
+        "rev": "c4dbcaa885b79f08384692f06c516a2c7bee1c53",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dweee",
+        "repo": "sable",
+        "type": "github"
       }
     },
     "systems": {

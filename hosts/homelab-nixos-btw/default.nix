@@ -10,6 +10,7 @@
 
     # Services
     ../../modules/lab/traefik.nix
+    ../../modules/lab/crowdsec.nix
     ../../modules/lab/website.nix
     ../../modules/lab/postgress.nix
     # ../../modules/lab/authentik.nix
@@ -22,6 +23,7 @@
     ../../modules/lab/immich.nix
     ../../modules/lab/virtualization/dumdo.nix
     ../../modules/lab/email-relay.nix
+    ../../modules/lab/forgejo.nix
     # ../../modules/lab/granfana.nix
     ../../modules/lab/navidrome.nix
     ../../modules/lab/phonecam.nix
