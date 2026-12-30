@@ -14,6 +14,8 @@
     };
   };
 
+  options.desktop.hyprland.enable = lib.mkEnableOption "Hyprland desktop shell (dotfiles + system config)";
+
   options.homelab.path = {
     data = lib.mkOption {
       type = lib.types.path;

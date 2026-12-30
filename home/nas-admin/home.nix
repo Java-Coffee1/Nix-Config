@@ -1,7 +1,7 @@
 { config, lib, ... }: {
   imports = [
-    ../options.nix
-    ../common.nix
+    ../../core/options.nix
+    ../../core/common.nix
   ];
 
   ## set to true to give this user javi's zsh aliases/functions + vim/nvim dotfiles

@@ -73,5 +73,4 @@
     layout = "us";
     variant = "";
   };
-
 }

@@ -13,6 +13,7 @@
     ../../modules/default.nix
     ../../modules/fw-modules.nix
     ../../modules/apps/git.nix
+    ../../core/window-manager/hyprland/modules/hyprland.nix
     # ../../modules/activate-nix.nix
     inputs.noctalia.nixosModules.default
     inputs.nixos-hardware.nixosModules.framework-16-7040-amd
@@ -24,7 +25,6 @@
   ############################################
 
   system.stateVersion = "26.11";
-  javi.isGui = true;
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
   time.timeZone = "America/Vancouver";
 
@@ -125,42 +125,7 @@
   ## Desktop Environment
   ############################################
 
-  services.displayManager.ly = {
-    enable = true;
-    settings.numlock = true;
-  };
-
-  services.xserver = {
-    enable = true;
-    autoRepeatDelay = 200;
-    autoRepeatInterval = 35;
-  };
-
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true; # recommended for most users
-    xwayland.enable = true; # Xwayland can be disabled.
-  };
-
-  programs.noctalia = {
-    enable = true;
-    # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
-    recommendedServices.enable = true;
-  };
-
-  # Needed for portals (screen share, file pickers, etc.)
-  xdg.portal = {
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-    config.hyprland = {
-      default = [
-        "hyprland"
-        "gtk"
-      ];
-      "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
-      "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
-    };
-  };
-  fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
+  desktop.hyprland.enable = true;
 
   programs.zsh.enable = true;
   users.users.javi.shell = pkgs.zsh;

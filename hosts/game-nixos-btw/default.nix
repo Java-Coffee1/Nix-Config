@@ -1,8 +1,9 @@
-{ lib, ... }:
+{ ... }:
 
 {
   imports = [
     ../common.nix
+    ../vm-common.nix
     ../../modules/default.nix
     ./hardware-configuration.nix
 
@@ -14,35 +15,13 @@
   ########################
   ## Boot
   ########################
-  boot.loader.grub.enable = lib.mkDefault true;
-  boot.loader.grub.device = lib.mkDefault "/dev/sda";
   boot.loader.grub.useOSProber = true;
 
   ########################
   ## Networking
   ########################
   networking.networkmanager.enable = true;
-
-  networking = {
-    useDHCP = false; # Disable global DHCP
-    interfaces.ens18 = {
-      useDHCP = false; # Disable DHCP on this specific interface
-      ipv4.addresses = [
-        {
-          address = "10.10.1.200"; # Your desired static IP
-          prefixLength = 24; # Subnet mask (24 = 255.255.255.0)
-        }
-      ];
-    };
-
-    defaultGateway = "10.10.1.1"; # Your router's IP address
-
-    nameservers = [
-      "10.1.2.10"
-      "1.1.1.1"
-      "8.8.8.8"
-    ]; # DNS servers
-  };
+  networking.vmStaticIP = "10.10.1.200";
 
   ############################################
   ## Users & Security

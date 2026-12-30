@@ -8,13 +8,13 @@
 
 {
   imports = [
-    ../options.nix
-    ../common.nix
+    ../../core/options.nix
+    ../../core/common.nix
   ];
 
   ## javi's own machines get the full personal setup; see javi.inheritShell
-  ## in ../options.nix for what this pulls in (zsh aliases/functions live in
-  ## ../common.nix, vim/nvim dotfiles are linked below).
+  ## in ../../core/options.nix for what this pulls in (zsh aliases/functions live in
+  ## ../../core/common.nix, vim/nvim dotfiles are linked below).
   javi.inheritShell = true;
 
   hjem.users.javi = {
@@ -32,17 +32,8 @@
         ".config/nvim".source = ./dotfiles/nvim;
       })
 
-      ## GUI only
+      ## GUI only, shell-agnostic (any desktop shell wants these)
       (lib.mkIf config.javi.isGui {
-        ## Hyprland configuration files
-        ".config/hypr/hyprland.lua".source = ./dotfiles/hyprland/hyprland.lua;
-        ".config/hypr/keybindings.lua".source = ./dotfiles/hyprland/keybindings.lua;
-        ".config/hypr/var.lua".source = ./dotfiles/hyprland/var.lua;
-        ".config/hypr/windows_and_workspaces.lua".source = ./dotfiles/hyprland/windows_and_workspaces.lua;
-
-        ## Wallaper
-        ".config/hypr/wallpaper1.png".source = inputs.wallpapers;
-        "wallpapers".source = inputs.wallpapers;
         ## Kitty
         ".config/kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
         ".config/kitty/themes/carbonfox".source = ./dotfiles/kitty/carbonfox.conf;
@@ -122,6 +113,19 @@
           };
         };
 
+      }) # end of generic gui files
+
+      ## Hyprland shell, opt-in via desktop.hyprland.enable
+      (lib.mkIf config.desktop.hyprland.enable {
+        ".config/hypr/hyprland.lua".source = ../../core/window-manager/hyprland/conf/hyprland.lua;
+        ".config/hypr/keybindings.lua".source = ../../core/window-manager/hyprland/conf/keybindings.lua;
+        ".config/hypr/var.lua".source = ../../core/window-manager/hyprland/conf/var.lua;
+        ".config/hypr/windows_and_workspaces.lua".source = ../../core/window-manager/hyprland/conf/windows_and_workspaces.lua;
+
+        ## Wallpaper
+        ".config/hypr/wallpaper1.png".source = inputs.wallpapers;
+        "wallpapers".source = inputs.wallpapers;
+
         ## hypridle
         ".config/hypr/hypridle.conf".text = ''
           general {
@@ -141,27 +145,30 @@
               on-timeout = systemctl suspend
           }
         '';
-      }) # end of gui files
+      }) # end of hyprland files
     ]; # end of files
-    systemd.services.hypridle = {
-      description = "Hypridle idle daemon";
-      wantedBy = [ "graphical-session.target" ];
-      partOf = [ "graphical-session.target" ];
-      after = [ "graphical-session.target" ];
-      serviceConfig = {
-        ExecStart = "${pkgs.hypridle}/bin/hypridle";
-        Restart = "on-failure";
-      };
-    };
 
-    systemd.services.swayosd = {
-      description = "Volume/backlight OSD indicator";
-      wantedBy = [ "graphical-session.target" ];
-      partOf = [ "graphical-session.target" ];
-      after = [ "graphical-session.target" ];
-      serviceConfig = {
-        ExecStart = "${pkgs.swayosd}/bin/swayosd-server";
-        Restart = "on-failure";
+    systemd.services = lib.mkIf config.desktop.hyprland.enable {
+      hypridle = {
+        description = "Hypridle idle daemon";
+        wantedBy = [ "graphical-session.target" ];
+        partOf = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        serviceConfig = {
+          ExecStart = "${pkgs.hypridle}/bin/hypridle";
+          Restart = "on-failure";
+        };
+      };
+
+      swayosd = {
+        description = "Volume/backlight OSD indicator";
+        wantedBy = [ "graphical-session.target" ];
+        partOf = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        serviceConfig = {
+          ExecStart = "${pkgs.swayosd}/bin/swayosd-server";
+          Restart = "on-failure";
+        };
       };
     };
   }; # end of hjem users
