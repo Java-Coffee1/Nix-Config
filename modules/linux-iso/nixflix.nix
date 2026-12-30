@@ -151,7 +151,11 @@ in
         adminUsername = "nixadmin";
         adminPassword._secret = config.age.secrets.seerr-jellyfin-admin-password.path;
       };
-      settings.users.defaultPermissions = 160;
+      settings.users = {
+        localLogin = false; # access is gated by Authentik at the proxy instead
+        mediaServerLogin = false;
+        defaultPermissions = 160;
+      };
     };
   };
 

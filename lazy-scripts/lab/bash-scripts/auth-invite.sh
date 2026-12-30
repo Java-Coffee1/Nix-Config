@@ -21,7 +21,7 @@ api() {
 }
 
 pick_groups() {
-  local names=() picks n
+  local names=() chosen=()
   mapfile -t names < <(api GET "/core/groups/?page_size=500&include_users=false" | jq -r '.results[].name' | sort)
 
   if [ ${#names[@]} -eq 0 ]; then
@@ -29,20 +29,7 @@ pick_groups() {
     return
   fi
 
-  echo "Groups:" >&2
-  for i in "${!names[@]}"; do
-    printf '  %2d) %s\n' "$((i + 1))" "${names[$i]}" >&2
-  done
-
-  read -rp "Pick groups (numbers, space separated, blank for none): " picks
-  local chosen=()
-  for n in $picks; do
-    if [[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge 1 ] && [ "$n" -le ${#names[@]} ]; then
-      chosen+=("${names[$((n - 1))]}")
-    else
-      echo "Skipping invalid pick: $n" >&2
-    fi
-  done
+  mapfile -t chosen < <(printf '%s\n' "${names[@]}" | gum choose --no-limit --header "Groups (space to toggle, enter to confirm):")
 
   (IFS=,; echo "${chosen[*]}")
 }

@@ -11,6 +11,7 @@
         pkgs.curl
         pkgs.jq
         pkgs.coreutils
+        pkgs.gum
       ];
       text = ''
         export AUTHENTIK_URL=https://auth.javamurray.com
