@@ -11,7 +11,6 @@
 
     # Services
     ../../modules/lab/traefik.nix
-    ../../modules/lab/crowdsec.nix
     ../../modules/lab/website.nix
     ../../modules/lab/postgress.nix
     # ../../modules/lab/authentik.nix

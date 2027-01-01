@@ -80,5 +80,9 @@ hl.bind("CTRL + SHIFT + ALT + F7", hl.dsp.exec_cmd("app-focus-or-launch title On
 hl.bind("CTRL + SHIFT + ALT + F8", hl.dsp.exec_cmd("app-focus-or-launch title Gmail firefox https://mail.google.com"))
 -- Framework macropad, Set A position 9 (MACRO(9), Ctrl+Shift+Alt+F9): SSH into lab
 hl.bind("CTRL + SHIFT + ALT + F9", hl.dsp.exec_cmd(terminal .. " -e zsh -ic 'lab; exec zsh'"))
-hl.bind("CTRL + SHIFT + ALT + F12", hl.dsp.exec_cmd("app-focus-or-launch class element-desktop element-desktop"))
+hl.bind("CTRL + SHIFT + ALT + F12", hl.dsp.exec_cmd("app-focus-or-launch class moe.sable.next sable"))
 hl.bind("CTRL + SHIFT + ALT + F11", hl.dsp.exec_cmd("code -n ~/Nix-Config/"))
+
+-- Native Linux KSP (Mod = Right-Shift)
+hl.bind(mainMod .. " + F8", hl.dsp.send_shortcut({ mods = "SHIFT", key = "F12" }))-- Steam Proton KSP (Mod = Left-Alt) — swap in if SHIFT doesn't open the menu
+-- hl.bind("F9", hl.dsp.sendshortcut("ALT", "F12", "activewindow"))

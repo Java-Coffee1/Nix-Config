@@ -20,12 +20,6 @@ in
       # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
       recommendedServices.enable = true;
     };
-
-    services.displayManager.ly = {
-      enable = true;
-      settings.numlock = true;
-    };
-
     services.xserver = {
       enable = true;
       autoRepeatDelay = 200;

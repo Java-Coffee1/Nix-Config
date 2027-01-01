@@ -14,6 +14,7 @@
     ../../modules/fw-modules.nix
     ../../modules/apps/git.nix
     ../../core/window-manager/hyprland/modules/hyprland.nix
+    ../../core/window-manager/mango/modules/mango.nix
     # ../../modules/activate-nix.nix
     inputs.noctalia.nixosModules.default
     inputs.nixos-hardware.nixosModules.framework-16-7040-amd
@@ -126,6 +127,11 @@
   ############################################
 
   desktop.hyprland.enable = true;
+
+  services.displayManager.ly = {
+    enable = true;
+    settings.numlock = true;
+  };
 
   programs.zsh.enable = true;
   users.users.javi.shell = pkgs.zsh;

@@ -1,7 +1,7 @@
 {
   description = "NixOS configuration for javi's machines";
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     # nixpkgs-unstable-outline.url = "nixpkgs/6774f7bc253789b113a4f39285dc0fa100abeacc"; # just a temp fix for outline, until it gets merged into nixpkgs-unstable
     # Pins Stalwart to the exact build email-nixos-btw was configured against, so a routine

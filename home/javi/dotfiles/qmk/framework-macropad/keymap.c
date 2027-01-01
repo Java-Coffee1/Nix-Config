@@ -181,12 +181,14 @@ static const uint8_t config_colors[4][24][3] = {
     // across the whole pad. Pos 13-20 are the MACRO(5-8)/MACRO(1-4) app
     // launchers, each colored to match its app: outline (teal), copyparty
     // (amber), onshape (green), gmail (red), firefox (orange), discord
-    // (blurple), vscode (blue), slack (aubergine).
+    // (blurple), vscode (blue), slack (aubergine). Pos 14 (MACRO(12),
+    // Ctrl+Shift+Alt+F12 in keybindings.lua/config.conf) is Sable's
+    // lavender — was Element's green before that bind switched apps.
     [_LAYER_A] = {
         { 255,   0,   0 }, {  0,  0,  0 }, {  0,  0,  0 }, {  0,  0, 0 },
         {  0,  0,  0 }, {  0,  0,  0 }, {  0,  0,  0 }, {  80,  80,   0 },
         {  0,  0,  0 }, {  0,  0,  0 }, {  0,  0,  0 }, { 250, 255,   0 },
-        { 128,   0, 255 }, {   0, 100,   0 }, {  0,  0,  0 }, {  0,  0,  0 },
+        { 128,   0, 255 }, { 153, 135, 247 }, {  0,  0,  0 }, {  0,  0,  0 },
         {  0, 180, 150 }, { 230, 160,  20 }, {  30, 230,  30 }, { 234,  67,  53 },
         { 255,  90,   0 }, {  88, 101, 242 }, {   0, 122, 204 }, { 120,  40, 130 },
     },

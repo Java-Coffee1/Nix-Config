@@ -2,6 +2,13 @@
 
 {
   imports = [ ./apps/neovim.nix ];
+
+  # Stop pulling "doc" outputs into every host's closure: it's rarely
+  # browsed and any package's docs build can break independently of
+  # this config (e.g. python3.14's Sphinx docs currently fail upstream
+  # with a missing tools/static/search_scorer.js asset).
+  documentation.doc.enable = false;
+
   environment.systemPackages = with pkgs; [
     wget
     curl
